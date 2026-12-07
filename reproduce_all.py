@@ -42,14 +42,14 @@ def main():
 
     cmd = [
         sys.executable,
-        str(HERE / "scripts" / "make_figures.py"),
+        str(HERE / "scripts" / "make_figures_v3.py"),
         "--week3-dir", str(HERE / "results"),
         "--out-dir", str(HERE / "figures"),
     ]
     subprocess.run(cmd, check=True)
-    figs = sorted((HERE / "figures").glob("fig*.png"))
-    assert len(figs) == 5, f"Expected 5 figures, found {len(figs)}"
-    print("[OK] Regenerated all 5 300-DPI figures:")
+    figs = sorted((HERE / "figures").glob("v3_fig*.png"))
+    assert len(figs) == 4, f"Expected 4 figures, found {len(figs)}"
+    print("[OK] Regenerated all 4 300-DPI figures:")
     for f in figs:
         h = hashlib.sha256(f.read_bytes()).hexdigest()[:12]
         print(f"     - {f.name} ({f.stat().st_size // 1024} KB, sha256={h}...)")

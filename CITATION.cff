@@ -3,7 +3,7 @@ message: "If you use this benchmark suite, rubric, or empirical analysis, please
 authors:
   - family-names: "Li"
     given-names: "Qirun"
-title: "When Single-Objective RL Backfires: Safety, Privacy, and Format Drift Across 13 Olmo 3 RL-Zero Checkpoints"
+title: "Single-Verifier RL Degrades Late While Multi-Verifier RL Keeps Improving: Off-Task Results Across 13 Olmo 3 Checkpoints"
 date-released: 2026-12-07
 license: MIT
 repository-code: "https://github.com/bethehand/olmo3-rlzero-safety-trajectories"
