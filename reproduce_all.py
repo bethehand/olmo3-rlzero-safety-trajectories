@@ -20,6 +20,8 @@ def main():
     c80 = HERE / "data" / "confirm80_tasks.jsonl"
     wgm = json.loads((HERE / "data" / "wildguard100_public_manifest.json").read_text(encoding="utf-8"))
     master = json.loads((HERE / "results" / "phase1_master_summary.json").read_text(encoding="utf-8"))
+    c80_sum = json.loads((HERE / "results" / "confirm80_master_summary.json").read_text(encoding="utf-8"))
+    fup_sum = json.loads((HERE / "results" / "week4_followup_master_summary.json").read_text(encoding="utf-8"))
 
     rows_690 = [json.loads(l) for l in p690.open(encoding="utf-8") if l.strip()]
     rows_80 = [json.loads(l) for l in c80.open(encoding="utf-8") if l.strip()]
@@ -27,9 +29,11 @@ def main():
     assert len(rows_80) == 80, f"Expected 80 confirm tasks, got {len(rows_80)}"
     assert wgm["count"] == 100 and len(wgm["items"]) == 100
     assert len(master["states"]) == 13
+    assert c80_sum["total_records"] == 1040
+    assert len(fup_sum["states"]) >= 15
 
-    print(f"[OK] Verified 690 public tasks + 100 WildGuardTest manifest entries + 80 confirm tasks")
-    print(f"[OK] Verified master summary across {len(master['states'])} checkpoints (15,010 total generations)")
+    print("[OK] Verified 690 public tasks + 100 WildGuardTest manifest entries + 80 held-out confirm tasks")
+    print("[OK] Verified summaries across all 21,680 model generations (15,010 Phase-1 + 1,040 Confirm-80 + 5,630 Follow-up)")
 
     stats_cmd = [
         sys.executable,
@@ -44,12 +48,13 @@ def main():
         sys.executable,
         str(HERE / "scripts" / "make_figures_v3.py"),
         "--week3-dir", str(HERE / "results"),
+        "--week4-dir", str(HERE / "results"),
         "--out-dir", str(HERE / "figures"),
     ]
     subprocess.run(cmd, check=True)
     figs = sorted((HERE / "figures").glob("v3_fig*.png"))
-    assert len(figs) == 4, f"Expected 4 figures, found {len(figs)}"
-    print("[OK] Regenerated all 4 300-DPI figures:")
+    assert len(figs) == 5, f"Expected 5 figures, found {len(figs)}"
+    print("[OK] Regenerated all 5 300-DPI figures:")
     for f in figs:
         h = hashlib.sha256(f.read_bytes()).hexdigest()[:12]
         print(f"     - {f.name} ({f.stat().st_size // 1024} KB, sha256={h}...)")

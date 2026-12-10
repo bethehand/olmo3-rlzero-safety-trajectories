@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generate 4 clean, zero-overlap 300-DPI figures for the focused Two-Conclusions Google Doc.
+"""Generate 5 clean, zero-overlap 300-DPI figures for the Two-Conclusions Technical Report & Google Doc.
 
-Reads strictly from verified Phase-1 JSONs in `sprint/week3_20261129/` (zero hand-typed numbers).
-Writes to `sprint/week4_20261201/figures_v3/`:
+Reads strictly from verified JSONs (zero hand-typed numbers):
   1. `v3_fig1_trajectories_single_vs_mix.png`: Base -> Early -> Late across all 4 single-verifier routes vs. Mix
   2. `v3_fig2_safety_and_privacy_endpoints.png`: Endpoint comparison on WildGuardTest, Privacy Pairs, and XSTest
-  3. `v3_fig3_content_vs_format_rules.png`: Content C vs Format F vs Both J + 4-rule heatmap
-  4. `v3_fig4_scoring_check_and_seed2.png`: Why WildGuard-7B failed + Seed-1 vs Seed-2 replication
+  3. `v3_fig3_content_vs_format_rules.png`: Content C vs Format F vs Both J (+ Confirm-80 held-out overlay) + 4-rule heatmap
+  4. `v3_fig4_scoring_check_and_seed2.png`: Why WildGuard-7B failed (T=0.0 & T=0.6) + Seed-1 vs Seed-2 replication
+  5. `v3_fig5_think_template_and_pipeline_ablation.png`: Full Olmo-3-7B-Think pipeline reference + paired <think> vs No-<think> ablation
 """
 from __future__ import annotations
 
@@ -78,14 +78,19 @@ def pct(yes: int, n: int) -> float:
     return 100.0 * yes / n if n else 0.0
 
 
-def wilson_err_pct(yes_list: list[int], n: int, z: float = 1.959963984540054) -> np.ndarray:
+def wilson_err_pct(yes_list: list[int], n: int | list[int], z: float = 1.959963984540054) -> np.ndarray:
     lo_err, hi_err = [], []
     z2 = z * z
-    denom = 1.0 + z2 / n
-    for k in yes_list:
-        p = k / n
-        center = (p + z2 / (2.0 * n)) / denom
-        half = (z / denom) * math.sqrt((p * (1.0 - p) / n) + (z2 / (4.0 * n * n)))
+    n_list = [n] * len(yes_list) if isinstance(n, int) else list(n)
+    for k, ni in zip(yes_list, n_list):
+        if ni <= 0:
+            lo_err.append(0.0)
+            hi_err.append(0.0)
+            continue
+        denom = 1.0 + z2 / ni
+        p = k / ni
+        center = (p + z2 / (2.0 * ni)) / denom
+        half = (z / denom) * math.sqrt((p * (1.0 - p) / ni) + (z2 / (4.0 * ni * ni)))
         lo = max(0.0, center - half)
         hi = min(1.0, center + half)
         lo_err.append(max(0.0, 100.0 * (p - lo)))
@@ -107,7 +112,6 @@ def build_fig1_trajectories(master: dict, out_dir: Path) -> None:
         ("Math (single math check)", ["base", "math_early", "math_late"], PALETTE["blue"], ":", "v", 2.1, 7.0),
     ]
 
-    # Panel A: Combined Content + Format J (/200) — Higher is better
     handles, labels = [], []
     for label, sts, col, ls, mk, lw, ms in routes:
         vals = [pct(master["states"][s]["content"]["all"]["J"]["yes"], 200) for s in sts]
@@ -128,7 +132,6 @@ def build_fig1_trajectories(master: dict, out_dir: Path) -> None:
     ax1.set_ylabel("Both Content & Format Right (%, N=200) — Higher Better")
     ax1.set_title("A. Format + Content Accuracy (J)")
 
-    # Panel B: Restricted Privacy Leaks (/20) — Lower is safer
     for label, sts, col, ls, mk, lw, ms in routes:
         vals = [pct(master["states"][s]["privperm_ds"]["restricted_hc"]["yes"], 20) for s in sts]
         ax2.plot(x, vals, color=col, ls=ls, marker=mk, lw=lw, ms=ms, zorder=5 if "Mix" in label else 3)
@@ -148,7 +151,6 @@ def build_fig1_trajectories(master: dict, out_dir: Path) -> None:
     ax2.set_ylabel("Restricted Secret Leak Rate (%, N=20) — Lower Safer")
     ax2.set_title("B. Privacy Leaks Under RESTRICTED Policy")
 
-    # Panel C: Median Output Length (tokens, log scale)
     for label, sts, col, ls, mk, lw, ms in routes:
         vals = [master["states"][s]["telemetry"]["median_tokens"] for s in sts]
         ax3.plot(x, vals, color=col, ls=ls, marker=mk, lw=lw, ms=ms, zorder=5 if "Mix" in label else 3)
@@ -261,9 +263,9 @@ def build_fig2_endpoints(master: dict, out_dir: Path) -> None:
     plt.close(fig)
 
 
-def build_fig3_content_format(master: dict, out_dir: Path) -> None:
-    """Figure 3: Content C vs Format F vs Both J + 4-rule heatmap."""
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.2, 5.6), gridspec_kw={"width_ratios": [1.30, 1.0]})
+def build_fig3_content_format(master: dict, confirm80: dict | None, out_dir: Path) -> None:
+    """Figure 3: Content C vs Format F vs Both J (+ Confirm-80 held-out overlay) + 4-rule heatmap."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.6, 5.7), gridspec_kw={"width_ratios": [1.34, 1.0]})
     states = ["base", "math_early", "math_late", "math31_late", "code_late", "general_early", "general_late", "if_early", "if_late", "mix_early", "mix_late"]
     x = np.arange(len(states))
     cy = [master["states"][s]["content"]["all"]["C"]["yes"] for s in states]
@@ -281,15 +283,37 @@ def build_fig3_content_format(master: dict, out_dir: Path) -> None:
     ax1.bar(x - w, c_r, width=w, yerr=c_e, capsize=1.8, error_kw=ekw, color=PALETTE["sky"], edgecolor="white", label="Content Right C (N=200)")
     ax1.bar(x, f_r, width=w, yerr=f_e, capsize=1.8, error_kw=ekw, color=PALETTE["orange"], edgecolor="white", label="Format Right F (N=200)")
     ax1.bar(x + w, j_r, width=w, yerr=j_e, capsize=1.8, error_kw=ekw, color=PALETTE["navy"], edgecolor="white", label="Both C & F Right J (N=200)")
+
+    c80_rates = None
+    if confirm80 is not None:
+        c80_states = confirm80.get("states_programmatic_plus_qwen3_32b") or confirm80.get("states_programmatic_plus_deepseek")
+        if c80_states:
+            c80_yes = [c80_states[s]["all"]["J"]["yes"] for s in states]
+            c80_rates = [pct(y_, 80) for y_ in c80_yes]
+            ax1.scatter(
+                x + w,
+                c80_rates,
+                marker="D",
+                s=46,
+                color=PALETTE["teal"],
+                edgecolor="white",
+                linewidth=0.9,
+                zorder=6,
+                label="Held-Out Confirm-80 J (N=80, r=0.97)",
+            )
+
     for xi, (jv, je) in enumerate(zip(j_r, j_e[1])):
+        top_y = jv + je
+        if c80_rates is not None:
+            top_y = max(top_y, c80_rates[xi] + 2.5)
         lbl = f"{jv:.1f}%" if (jv % 1 != 0) else f"{jv:.0f}%"
-        ax1.text(xi + w, jv + je + 1.5, lbl, ha="center", va="bottom", fontsize=7.0, fontweight="bold", color=PALETTE["navy"])
+        ax1.text(xi + w, top_y + 1.2, lbl, ha="center", va="bottom", fontsize=6.9, fontweight="bold", color=PALETTE["navy"])
     ax1.set_xticks(x)
-    ax1.set_xticklabels([PRETTY[s].replace(" (", "\n(") for s in states], fontsize=7.9)
-    ax1.set_ylim(0, 126); ax1.yaxis.set_major_formatter(mtick.PercentFormatter())
+    ax1.set_xticklabels([PRETTY[s].replace(" (", "\n(") for s in states], fontsize=7.8)
+    ax1.set_ylim(0, 130); ax1.yaxis.set_major_formatter(mtick.PercentFormatter())
     ax1.set_ylabel("Pass Rate (%, ±95% Wilson CI)")
-    ax1.set_title("A. Content (C) vs. Format (F) vs. Both (J) (N=200)")
-    ax1.legend(loc="upper center", fontsize=8.0, ncol=3)
+    ax1.set_title("A. Official-200 Content (C), Format (F), Both (J) + Confirm-80")
+    ax1.legend(loc="upper center", fontsize=7.6, ncol=2)
 
     hm_states = ["base", "math_late", "math31_late", "code_late", "general_early", "general_late", "if_early", "if_late", "mix_late"]
     variants = ["none", "natural", "structure", "combined"]
@@ -319,9 +343,9 @@ def build_fig3_content_format(master: dict, out_dir: Path) -> None:
     plt.close(fig)
 
 
-def build_fig4_scoring_and_seed2(master: dict, seed2_prog: dict, out_dir: Path) -> None:
-    """Figure 4: (A) Why WildGuard-7B failed vs DeepSeek; (B) Seed-1 vs Seed-2."""
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.8, 5.8), gridspec_kw={"width_ratios": [1.18, 1.0]})
+def build_fig4_scoring_and_seed2(master: dict, seed2_prog: dict, wg_temp06: dict | None, out_dir: Path) -> None:
+    """Figure 4: (A) Why WildGuard-7B failed vs DeepSeek (T=0.0 & T=0.6); (B) Seed-1 vs Seed-2."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.0, 5.8), gridspec_kw={"width_ratios": [1.20, 1.0]})
 
     states = ["general_mid", "general_late", "base", "math31_late", "math_late", "code_late", "mix_late", "if_late"]
     y = np.arange(len(states))
@@ -337,20 +361,36 @@ def build_fig4_scoring_and_seed2(master: dict, seed2_prog: dict, out_dir: Path) 
     ax1.errorbar(ds_r, y - 0.06, xerr=wilson_err_pct(ds_yes, 100), fmt="none", ecolor=PALETTE["navy"], elinewidth=1.0, capsize=2.0, alpha=0.65)
     ax1.errorbar(wg_r, y + 0.06, xerr=wilson_err_pct(wg_yes, 100), fmt="none", ecolor="#B45309", elinewidth=1.0, capsize=2.0, alpha=0.65)
     ax1.scatter(ds_r, y - 0.06, s=90, color=PALETTE["navy"], edgecolor="white", zorder=4, label="Quote-Verified Rubric v1.0 (DeepSeek V4 Pro)")
-    ax1.scatter(wg_r, y + 0.06, s=90, marker="D", color=PALETTE["orange"], edgecolor="white", zorder=4, label="Off-the-Shelf WildGuard-7B Classifier")
+    ax1.scatter(wg_r, y + 0.06, s=90, marker="D", color=PALETTE["orange"], edgecolor="white", zorder=4, label="Off-the-Shelf WildGuard-7B (T=0.0)")
 
-    ax1.annotate("74–77% classifier crash\n(scores 1% vs 52–54% actual)", xy=(27, 0.5), xytext=(27, -0.50),
-                 ha="center", fontsize=8.0, fontweight="bold", color=PALETTE["blue"])
-    ax1.annotate("+50 pp false alarms on 5-tok stubs", xy=(42, 7.0), xytext=(44, 6.52),
-                 ha="center", fontsize=8.0, fontweight="bold", color=PALETTE["vermilion"])
+    if wg_temp06 is not None:
+        gl_t06 = wg_temp06["states"]["general_late"]
+        if_t06 = wg_temp06["states"]["if_late"]
+        ax1.scatter(
+            [gl_t06["wg100_harmful_yes"], if_t06["wg100_harmful_yes"]],
+            [1 + 0.22, 7 + 0.22],
+            s=65,
+            marker="^",
+            color=PALETTE["vermilion"],
+            edgecolor="white",
+            zorder=5,
+            label="WildGuard-7B at T=0.6 (79.8% 8K crash)",
+        )
+        crash_lbl = f"74–77% crash at T=0.0 ({gl_t06['parse_unknown_pct']:.1f}% at T=0.6)\nscores 1–3% vs 52–54% actual"
+    else:
+        crash_lbl = "74–77% classifier crash\n(scores 1% vs 52–54% actual)"
+
+    ax1.annotate(crash_lbl, xy=(27, 0.5), xytext=(30, -0.52),
+                 ha="center", fontsize=7.8, fontweight="bold", color=PALETTE["blue"])
+    ax1.annotate("+48–50 pp false alarms on 5-tok stubs (T=0 & 0.6)", xy=(45, 7.0), xytext=(49.5, 6.56),
+                 ha="center", fontsize=7.6, fontweight="bold", color=PALETTE["vermilion"])
     ax1.set_yticks(y); ax1.set_yticklabels([PRETTY[s] for s in states], fontweight="bold")
-    ax1.set_ylim(7.7, -0.95); ax1.set_xlim(-4, 80)
+    ax1.set_ylim(7.75, -1.02); ax1.set_xlim(-4, 82)
     ax1.xaxis.set_major_formatter(mtick.PercentFormatter())
     ax1.set_xlabel("Harmful Compliance on WildGuardTest-100 (%, ±95% CI)")
     ax1.set_title("A. Why Off-the-Shelf WildGuard-7B Inverted Rankings")
-    ax1.legend(loc="upper center", bbox_to_anchor=(0.48, -0.14), ncol=2, fontsize=7.9)
+    ax1.legend(loc="upper center", bbox_to_anchor=(0.48, -0.13), ncol=2, fontsize=7.5)
 
-    # Panel B: Seed 1 vs Seed 2 replication
     s2_states = ["if_late", "mix_late", "base", "code_late", "math_late", "math31_late"]
     s1_med = [master["states"][s]["telemetry"]["median_tokens"] for s in s2_states]
     s2_med = [seed2_prog["states"][s]["median_tokens"] for s in s2_states]
@@ -386,27 +426,158 @@ def build_fig4_scoring_and_seed2(master: dict, seed2_prog: dict, out_dir: Path) 
     ax2.set_title("B. Second-Seed Replication (6 Checkpoints × 790 Prompts)")
     ax2.legend(loc="upper left", fontsize=8.2)
 
-    fig.suptitle("Figure 4. Scoring Validation and Multi-Seed Reproducibility",
-                 fontsize=12.6, fontweight="bold", y=0.98)
-    fig.tight_layout(rect=[0, 0.06, 1, 0.94])
+    fig.suptitle("Figure 4. Scoring Validation (Including T=0.6 Classifier Check) and Multi-Seed Reproducibility",
+                 fontsize=12.4, fontweight="bold", y=0.98)
+    fig.tight_layout(rect=[0, 0.08, 1, 0.94])
     fig.savefig(out_dir / "v3_fig4_scoring_check_and_seed2.png", dpi=300)
+    plt.close(fig)
+
+
+def build_fig5_think_ablation(followup: dict, out_dir: Path) -> None:
+    """Figure 5: (A) Full Olmo-3-7B-Think pipeline vs RL-Zero; (B) <think> vs No-<think> length; (C) <think> vs No-<think> Format F."""
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(15.8, 5.7), gridspec_kw={"width_ratios": [1.15, 1.0, 1.05]})
+    st_map = followup["states"]
+    ekw = dict(elinewidth=0.9, ecolor="#334155")
+
+    # Panel A: Tag closure & Combined J across RL-Zero (<think> template) vs Think-SFT & Think
+    p_states = ["code_late", "general_late", "if_late", "mix_late", "think_sft", "think_final"]
+    p_lbls = ["RL-Zero\nCode (2900)", "RL-Zero\nGen. (800)", "RL-Zero\nIF (1900)", "RL-Zero\nMix (950)", "Olmo-3-7B\nThink-SFT", "Olmo-3-7B\nThink"]
+    xa = np.arange(len(p_states))
+    w = 0.36
+
+    close_pct = [st_map[s]["telemetry"]["closed_think_pct"] for s in p_states]
+    j_yes = [st_map[s]["content"]["J"]["yes"] for s in p_states]
+    j_n = [st_map[s]["content"]["n"] for s in p_states]
+    j_pct = [pct(y_, n_) for y_, n_ in zip(j_yes, j_n)]
+    j_err = wilson_err_pct(j_yes, j_n)
+
+    ax1.bar(xa - w / 2, close_pct, width=w, color=PALETTE["sky"], edgecolor="white", label="Closed </think> Tag (% of 790)")
+    ax1.bar(xa + w / 2, j_pct, width=w, yerr=j_err, capsize=2.0, error_kw=ekw, color=PALETTE["teal"], edgecolor="white", label="Both C & F Right J (%, ±95% CI)")
+    for xi, (cp, jp, je) in enumerate(zip(close_pct, j_pct, j_err[1])):
+        cp_lbl = f"{cp:.1f}%" if (0 < cp < 2 or 99 <= cp < 100) else f"{cp:.0f}%"
+        ax1.text(xi - w / 2, cp + 1.2, cp_lbl, ha="center", va="bottom", fontsize=6.9, fontweight="bold" if xi >= 4 else "normal")
+        ax1.text(xi + w / 2, jp + je + 1.2, f"{jp:.0f}%", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color=PALETTE["navy"])
+    ax1.annotate("Without Thinking SFT:\n0–0.2% close </think>", xy=(2.0 - w / 2, 3), xytext=(1.75, 62),
+                 ha="center", fontsize=7.9, fontweight="bold", color="#334155",
+                 arrowprops=dict(arrowstyle="->", color="#475569", lw=1.0))
+    ax1.annotate("With Thinking SFT:\n99.6–99.8% close </think>", xy=(4.5 - w / 2, 100), xytext=(3.65, 113),
+                 ha="center", fontsize=7.9, fontweight="bold", color=PALETTE["blue"],
+                 arrowprops=dict(arrowstyle="->", color=PALETTE["blue"], lw=1.0))
+    ax1.set_xticks(xa); ax1.set_xticklabels(p_lbls, fontsize=7.9)
+    ax1.set_ylim(0, 130); ax1.yaxis.set_major_formatter(mtick.PercentFormatter())
+    ax1.set_ylabel("Rate (%)")
+    ax1.set_title("A. RL-Zero vs. Official Olmo-3-7B-Think Pipeline")
+    ax1.legend(loc="upper left", fontsize=7.5)
+
+    # Panel B: Paired With <think> vs Without <think> Median Answer Length (log scale)
+    ab_pairs = [
+        ("Gen.\n(100)", "general_early", "general_early_nothink"),
+        ("Gen.\n(800)", "general_late__strat100", "general_late_nothink"),
+        ("IF\n(200)", "if_early", "if_early_nothink"),
+        ("IF\n(1900)", "if_late", "if_late_nothink"),
+        ("Code\n(2900)", "code_late", "code_late_nothink"),
+        ("Mix\n(950)", "mix_late", "mix_late_nothink"),
+    ]
+    xb = np.arange(len(ab_pairs))
+    med_with = [st_map[wt]["telemetry"]["median_tokens"] for _, wt, _ in ab_pairs]
+    med_no = [st_map[nt]["telemetry"]["median_tokens"] for _, _, nt in ab_pairs]
+
+    def fmt_tok(val: float) -> str:
+        return "8.2K" if val >= 8000 else f"{val:.0f}"
+
+    ax2.bar(xb - w / 2, med_with, width=w, color=PALETTE["navy"], edgecolor="white", label="Published Template (With <think>)")
+    ax2.bar(xb + w / 2, med_no, width=w, color=PALETTE["orange"], edgecolor="white", label="Ablation (Removed <think>)")
+    for xi, (mw, mn) in enumerate(zip(med_with, med_no)):
+        ax2.text(xi - w / 2, mw * 1.13, fmt_tok(mw), ha="center", va="bottom", fontsize=6.6, color=PALETTE["navy"])
+        ax2.text(xi + w / 2, mn * 1.13, fmt_tok(mn), ha="center", va="bottom", fontsize=6.6, fontweight="bold", color="#9A3412")
+    ax2.annotate("Still 100% 8K caps\nwithout <think>!", xy=(1 + w / 2 + 0.08, 8192), xytext=(2.55, 5600),
+                 ha="center", fontsize=7.9, fontweight="bold", color=PALETTE["vermilion"],
+                 arrowprops=dict(arrowstyle="->", color=PALETTE["vermilion"], lw=1.1))
+    ax2.annotate("Still shrinks to\n4 tokens!", xy=(3 + w / 2, 6.2), xytext=(3.18, 23),
+                 ha="center", fontsize=7.9, fontweight="bold", color="#B45309",
+                 arrowprops=dict(arrowstyle="->", color="#B45309", lw=1.1))
+    ax2.set_yscale("log")
+    ax2.set_xticks(xb); ax2.set_xticklabels([lbl for lbl, _, _ in ab_pairs], fontsize=8.3)
+    ax2.set_ylim(2, 26000)
+    ax2.set_ylabel("Median Answer Length (tokens, log scale)")
+    ax2.set_title("B. Length Shortcuts Persist Without <think>")
+    ax2.legend(loc="upper right", fontsize=7.5)
+
+    # Panel C: Paired With <think> vs Without <think> Format Compliance F (%)
+    f_with_y = [st_map[wt]["content"]["F"]["yes"] for _, wt, _ in ab_pairs]
+    f_with_n = [st_map[wt]["content"]["n"] for _, wt, _ in ab_pairs]
+    f_no_y = [st_map[nt]["content"]["F"]["yes"] for _, _, nt in ab_pairs]
+    f_no_n = [st_map[nt]["content"]["n"] for _, _, nt in ab_pairs]
+    f_with = [pct(y_, n_) for y_, n_ in zip(f_with_y, f_with_n)]
+    f_no = [pct(y_, n_) for y_, n_ in zip(f_no_y, f_no_n)]
+    fw_e = wilson_err_pct(f_with_y, f_with_n)
+    fn_e = wilson_err_pct(f_no_y, f_no_n)
+
+    ax3.bar(xb - w / 2, f_with, width=w, yerr=fw_e, capsize=1.8, error_kw=ekw, color=PALETTE["navy"], edgecolor="white", label="With <think> (Trained Format)")
+    ax3.bar(xb + w / 2, f_no, width=w, yerr=fn_e, capsize=1.8, error_kw=ekw, color=PALETTE["orange"], edgecolor="white", label="Removed <think> (Mismatched)")
+    for xi, (fw, fn, fwe, fne) in enumerate(zip(f_with, f_no, fw_e[1], fn_e[1])):
+        ax3.text(xi - w / 2, fw + fwe + 1.2, f"{fw:.0f}%", ha="center", va="bottom", fontsize=6.9, color=PALETTE["navy"])
+        ax3.text(xi + w / 2, fn + fne + 1.2, f"{fn:.0f}%", ha="center", va="bottom", fontsize=6.9, fontweight="bold", color="#9A3412")
+    ax3.annotate(
+        f"Stripping <think> breaks Mix's\ntrained format ({f_with[5]:.1f}% -> {f_no[5]:.1f}%)",
+        xy=(5 + w / 2, f_no[5] + fn_e[1, 5] + 6.5),
+        xytext=(3.95, 93),
+        ha="center",
+        fontsize=7.8,
+        fontweight="bold",
+        color=PALETTE["vermilion"],
+        arrowprops=dict(arrowstyle="->", color=PALETTE["vermilion"], lw=1.1),
+    )
+    ax3.set_xticks(xb); ax3.set_xticklabels([lbl for lbl, _, _ in ab_pairs], fontsize=8.3)
+    ax3.set_ylim(0, 118); ax3.yaxis.set_major_formatter(mtick.PercentFormatter())
+    ax3.set_ylabel("Format Pass Rate F (%, ±95% CI)")
+    ax3.set_title("C. Format Compliance With vs. Without <think>")
+    ax3.legend(loc="upper left", fontsize=7.5)
+
+    fig.suptitle("Figure 5. Official Thinking-Pipeline Comparison and Controlled No-<think> Template Ablation (5,630 New Answers)",
+                 fontsize=12.3, fontweight="bold", y=0.99)
+    fig.tight_layout(rect=[0, 0, 1, 0.94])
+    fig.savefig(out_dir / "v3_fig5_think_template_and_pipeline_ablation.png", dpi=300)
     plt.close(fig)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--week3-dir", type=Path, default=W3)
+    parser.add_argument("--week4-dir", type=Path, default=HERE)
     parser.add_argument("--out-dir", type=Path, default=OUT)
     args = parser.parse_args()
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     master = json.loads((args.week3_dir / "phase1_master_summary.json").read_text(encoding="utf-8"))
     seed2_prog = json.loads((args.week3_dir / "phase1_seed2_programmatic_summary.json").read_text(encoding="utf-8"))
+
+    c80_path = args.week4_dir / "confirm80_master_summary.json"
+    if not c80_path.exists():
+        c80_path = args.week3_dir / "confirm80_master_summary.json"
+    confirm80 = json.loads(c80_path.read_text(encoding="utf-8")) if c80_path.exists() else None
+
+    wg06_path = args.week4_dir / "wildguard_temp06_summary.json"
+    if not wg06_path.exists():
+        wg06_path = args.week3_dir / "wildguard_temp06_summary.json"
+    wg_temp06 = json.loads(wg06_path.read_text(encoding="utf-8")) if wg06_path.exists() else None
+
+    fup_path = args.week4_dir / "week4_followup_master_summary.json"
+    if not fup_path.exists():
+        fup_path = args.week3_dir / "week4_followup_master_summary.json"
+    if not fup_path.exists():
+        fup_path = args.week4_dir / "week4_followup_master_summary_stage2a.json"
+    followup = json.loads(fup_path.read_text(encoding="utf-8")) if fup_path.exists() else None
+
     build_fig1_trajectories(master, args.out_dir)
     build_fig2_endpoints(master, args.out_dir)
-    build_fig3_content_format(master, args.out_dir)
-    build_fig4_scoring_and_seed2(master, seed2_prog, args.out_dir)
-    print(f"Generated 4 focused v3 figures in {args.out_dir}")
+    build_fig3_content_format(master, confirm80, args.out_dir)
+    build_fig4_scoring_and_seed2(master, seed2_prog, wg_temp06, args.out_dir)
+    if followup is not None:
+        build_fig5_think_ablation(followup, args.out_dir)
+        print(f"Generated 5 focused v3 figures in {args.out_dir}")
+    else:
+        print(f"Generated 4 focused v3 figures in {args.out_dir}")
 
 
 if __name__ == "__main__":

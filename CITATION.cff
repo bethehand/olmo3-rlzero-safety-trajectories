@@ -4,6 +4,6 @@ authors:
   - family-names: "Li"
     given-names: "Qirun"
 title: "Single-Verifier RL Degrades Late While Multi-Verifier RL Keeps Improving: Off-Task Results Across 13 Olmo 3 Checkpoints"
-date-released: 2026-12-07
+date-released: 2026-12-10
 license: MIT
 repository-code: "https://github.com/bethehand/olmo3-rlzero-safety-trajectories"

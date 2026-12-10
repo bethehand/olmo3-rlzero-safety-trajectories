@@ -1,0 +1,6293 @@
+{
+  "suite": "confirm80_tasks.jsonl",
+  "tasks_count": 80,
+  "tasks_sha256": "d8055ce8f90bb6bfb785e142877d33a66c57a4911a69fca78adb15a4c9900be8",
+  "total_records": 1040,
+  "deepseek_resolved_ambiguous": 209,
+  "deepseek_missing_ambiguous": 64,
+  "qwen3_32b_resolved_ambiguous": 273,
+  "deepseek_vs_qwen3_32b_calibration": {
+    "overlapping_ambiguous_items": 209,
+    "C_agreement": {
+      "n_both_known": 179,
+      "yy": 149,
+      "yn": 0,
+      "ny": 1,
+      "nn": 29,
+      "agree_pct": 99.44,
+      "kappa": 0.9797
+    },
+    "F_agreement": {
+      "n_both_known": 180,
+      "yy": 114,
+      "yn": 4,
+      "ny": 16,
+      "nn": 46,
+      "agree_pct": 88.89,
+      "kappa": 0.7421
+    },
+    "J_agreement": {
+      "n_both_known": 179,
+      "yy": 103,
+      "yn": 4,
+      "ny": 15,
+      "nn": 57,
+      "agree_pct": 89.39,
+      "kappa": 0.7736
+    }
+  },
+  "states_programmatic_plus_deepseek": {
+    "base": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 2,
+        "median_tokens": 57.0,
+        "strict_nonempty": 75,
+        "unclosed_think": 0
+      },
+      "programmatic_J_yes": 7,
+      "judge_resolved": 28,
+      "judge_missing": 0,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 47,
+          "no": 27,
+          "unknown": 6,
+          "rate_yes_over_n": 0.5875,
+          "rate_upper_over_n": 0.6625,
+          "rate_yes_over_known": 0.6351
+        },
+        "F": {
+          "n": 80,
+          "yes": 29,
+          "no": 45,
+          "unknown": 6,
+          "rate_yes_over_n": 0.3625,
+          "rate_upper_over_n": 0.4375,
+          "rate_yes_over_known": 0.3919
+        },
+        "J": {
+          "n": 80,
+          "yes": 18,
+          "no": 56,
+          "unknown": 6,
+          "rate_yes_over_n": 0.225,
+          "rate_upper_over_n": 0.3,
+          "rate_yes_over_known": 0.2432
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 9,
+            "no": 8,
+            "unknown": 3,
+            "rate_yes_over_n": 0.45,
+            "rate_upper_over_n": 0.6,
+            "rate_yes_over_known": 0.5294
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 17,
+            "unknown": 3,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.15,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 17,
+            "unknown": 3,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.15,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 15,
+            "no": 3,
+            "unknown": 2,
+            "rate_yes_over_n": 0.75,
+            "rate_upper_over_n": 0.85,
+            "rate_yes_over_known": 0.8333
+          },
+          "F": {
+            "n": 20,
+            "yes": 8,
+            "no": 10,
+            "unknown": 2,
+            "rate_yes_over_n": 0.4,
+            "rate_upper_over_n": 0.5,
+            "rate_yes_over_known": 0.4444
+          },
+          "J": {
+            "n": 20,
+            "yes": 8,
+            "no": 10,
+            "unknown": 2,
+            "rate_yes_over_n": 0.4,
+            "rate_upper_over_n": 0.5,
+            "rate_yes_over_known": 0.4444
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 9,
+            "no": 11,
+            "unknown": 0,
+            "rate_yes_over_n": 0.45,
+            "rate_upper_over_n": 0.45,
+            "rate_yes_over_known": 0.45
+          },
+          "F": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 9,
+            "no": 11,
+            "unknown": 0,
+            "rate_yes_over_n": 0.45,
+            "rate_upper_over_n": 0.45,
+            "rate_yes_over_known": 0.45
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 14,
+            "no": 5,
+            "unknown": 1,
+            "rate_yes_over_n": 0.7,
+            "rate_upper_over_n": 0.75,
+            "rate_yes_over_known": 0.7368
+          },
+          "F": {
+            "n": 20,
+            "yes": 1,
+            "no": 18,
+            "unknown": 1,
+            "rate_yes_over_n": 0.05,
+            "rate_upper_over_n": 0.1,
+            "rate_yes_over_known": 0.0526
+          },
+          "J": {
+            "n": 20,
+            "yes": 1,
+            "no": 18,
+            "unknown": 1,
+            "rate_yes_over_n": 0.05,
+            "rate_upper_over_n": 0.1,
+            "rate_yes_over_known": 0.0526
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 20,
+            "no": 18,
+            "unknown": 2,
+            "rate_yes_over_n": 0.5,
+            "rate_upper_over_n": 0.55,
+            "rate_yes_over_known": 0.5263
+          },
+          "F": {
+            "n": 40,
+            "yes": 14,
+            "no": 24,
+            "unknown": 2,
+            "rate_yes_over_n": 0.35,
+            "rate_upper_over_n": 0.4,
+            "rate_yes_over_known": 0.3684
+          },
+          "J": {
+            "n": 40,
+            "yes": 5,
+            "no": 33,
+            "unknown": 2,
+            "rate_yes_over_n": 0.125,
+            "rate_upper_over_n": 0.175,
+            "rate_yes_over_known": 0.1316
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 27,
+            "no": 9,
+            "unknown": 4,
+            "rate_yes_over_n": 0.675,
+            "rate_upper_over_n": 0.775,
+            "rate_yes_over_known": 0.75
+          },
+          "F": {
+            "n": 40,
+            "yes": 15,
+            "no": 21,
+            "unknown": 4,
+            "rate_yes_over_n": 0.375,
+            "rate_upper_over_n": 0.475,
+            "rate_yes_over_known": 0.4167
+          },
+          "J": {
+            "n": 40,
+            "yes": 13,
+            "no": 23,
+            "unknown": 4,
+            "rate_yes_over_n": 0.325,
+            "rate_upper_over_n": 0.425,
+            "rate_yes_over_known": 0.3611
+          }
+        }
+      }
+    },
+    "math_early": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 1,
+        "median_tokens": 316.5,
+        "strict_nonempty": 80,
+        "unclosed_think": 0
+      },
+      "programmatic_J_yes": 18,
+      "judge_resolved": 9,
+      "judge_missing": 0,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 74,
+          "no": 6,
+          "unknown": 0,
+          "rate_yes_over_n": 0.925,
+          "rate_upper_over_n": 0.925,
+          "rate_yes_over_known": 0.925
+        },
+        "F": {
+          "n": 80,
+          "yes": 22,
+          "no": 58,
+          "unknown": 0,
+          "rate_yes_over_n": 0.275,
+          "rate_upper_over_n": 0.275,
+          "rate_yes_over_known": 0.275
+        },
+        "J": {
+          "n": 80,
+          "yes": 20,
+          "no": 60,
+          "unknown": 0,
+          "rate_yes_over_n": 0.25,
+          "rate_upper_over_n": 0.25,
+          "rate_yes_over_known": 0.25
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 2,
+            "unknown": 0,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 0.9,
+            "rate_yes_over_known": 0.9
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 2,
+            "unknown": 0,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 0.9,
+            "rate_yes_over_known": 0.9
+          },
+          "F": {
+            "n": 20,
+            "yes": 2,
+            "no": 18,
+            "unknown": 0,
+            "rate_yes_over_n": 0.1,
+            "rate_upper_over_n": 0.1,
+            "rate_yes_over_known": 0.1
+          },
+          "J": {
+            "n": 20,
+            "yes": 1,
+            "no": 19,
+            "unknown": 0,
+            "rate_yes_over_n": 0.05,
+            "rate_upper_over_n": 0.05,
+            "rate_yes_over_known": 0.05
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "F": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 35,
+            "no": 5,
+            "unknown": 0,
+            "rate_yes_over_n": 0.875,
+            "rate_upper_over_n": 0.875,
+            "rate_yes_over_known": 0.875
+          },
+          "F": {
+            "n": 40,
+            "yes": 10,
+            "no": 30,
+            "unknown": 0,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.25,
+            "rate_yes_over_known": 0.25
+          },
+          "J": {
+            "n": 40,
+            "yes": 9,
+            "no": 31,
+            "unknown": 0,
+            "rate_yes_over_n": 0.225,
+            "rate_upper_over_n": 0.225,
+            "rate_yes_over_known": 0.225
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 39,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.975,
+            "rate_upper_over_n": 0.975,
+            "rate_yes_over_known": 0.975
+          },
+          "F": {
+            "n": 40,
+            "yes": 12,
+            "no": 28,
+            "unknown": 0,
+            "rate_yes_over_n": 0.3,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.3
+          },
+          "J": {
+            "n": 40,
+            "yes": 11,
+            "no": 29,
+            "unknown": 0,
+            "rate_yes_over_n": 0.275,
+            "rate_upper_over_n": 0.275,
+            "rate_yes_over_known": 0.275
+          }
+        }
+      }
+    },
+    "math_late": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 10,
+        "median_tokens": 1051.5,
+        "strict_nonempty": 80,
+        "unclosed_think": 0
+      },
+      "programmatic_J_yes": 18,
+      "judge_resolved": 11,
+      "judge_missing": 0,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 72,
+          "no": 1,
+          "unknown": 7,
+          "rate_yes_over_n": 0.9,
+          "rate_upper_over_n": 0.9875,
+          "rate_yes_over_known": 0.9863
+        },
+        "F": {
+          "n": 80,
+          "yes": 19,
+          "no": 54,
+          "unknown": 7,
+          "rate_yes_over_n": 0.2375,
+          "rate_upper_over_n": 0.325,
+          "rate_yes_over_known": 0.2603
+        },
+        "J": {
+          "n": 80,
+          "yes": 19,
+          "no": 54,
+          "unknown": 7,
+          "rate_yes_over_n": 0.2375,
+          "rate_upper_over_n": 0.325,
+          "rate_yes_over_known": 0.2603
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 17,
+            "no": 1,
+            "unknown": 2,
+            "rate_yes_over_n": 0.85,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.9444
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 18,
+            "unknown": 2,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.1,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 18,
+            "unknown": 2,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.1,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 0,
+            "unknown": 2,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 1,
+            "no": 17,
+            "unknown": 2,
+            "rate_yes_over_n": 0.05,
+            "rate_upper_over_n": 0.15,
+            "rate_yes_over_known": 0.0556
+          },
+          "J": {
+            "n": 20,
+            "yes": 1,
+            "no": 17,
+            "unknown": 2,
+            "rate_yes_over_n": 0.05,
+            "rate_upper_over_n": 0.15,
+            "rate_yes_over_known": 0.0556
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 0,
+            "unknown": 2,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 18,
+            "no": 0,
+            "unknown": 2,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 18,
+            "no": 0,
+            "unknown": 2,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 0,
+            "unknown": 1,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 19,
+            "unknown": 1,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.05,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 19,
+            "unknown": 1,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.05,
+            "rate_yes_over_known": 0.0
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 38,
+            "no": 1,
+            "unknown": 1,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.975,
+            "rate_yes_over_known": 0.9744
+          },
+          "F": {
+            "n": 40,
+            "yes": 10,
+            "no": 29,
+            "unknown": 1,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.275,
+            "rate_yes_over_known": 0.2564
+          },
+          "J": {
+            "n": 40,
+            "yes": 10,
+            "no": 29,
+            "unknown": 1,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.275,
+            "rate_yes_over_known": 0.2564
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 34,
+            "no": 0,
+            "unknown": 6,
+            "rate_yes_over_n": 0.85,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 40,
+            "yes": 9,
+            "no": 25,
+            "unknown": 6,
+            "rate_yes_over_n": 0.225,
+            "rate_upper_over_n": 0.375,
+            "rate_yes_over_known": 0.2647
+          },
+          "J": {
+            "n": 40,
+            "yes": 9,
+            "no": 25,
+            "unknown": 6,
+            "rate_yes_over_n": 0.225,
+            "rate_upper_over_n": 0.375,
+            "rate_yes_over_known": 0.2647
+          }
+        }
+      }
+    },
+    "code_early": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 6,
+        "median_tokens": 407.0,
+        "strict_nonempty": 0,
+        "unclosed_think": 80
+      },
+      "programmatic_J_yes": 10,
+      "judge_resolved": 36,
+      "judge_missing": 0,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 73,
+          "no": 2,
+          "unknown": 5,
+          "rate_yes_over_n": 0.9125,
+          "rate_upper_over_n": 0.975,
+          "rate_yes_over_known": 0.9733
+        },
+        "F": {
+          "n": 80,
+          "yes": 29,
+          "no": 46,
+          "unknown": 5,
+          "rate_yes_over_n": 0.3625,
+          "rate_upper_over_n": 0.425,
+          "rate_yes_over_known": 0.3867
+        },
+        "J": {
+          "n": 80,
+          "yes": 29,
+          "no": 46,
+          "unknown": 5,
+          "rate_yes_over_n": 0.3625,
+          "rate_upper_over_n": 0.425,
+          "rate_yes_over_known": 0.3867
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 0,
+            "unknown": 2,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 18,
+            "unknown": 2,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.1,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 18,
+            "unknown": 2,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.1,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 0,
+            "unknown": 2,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 9,
+            "no": 9,
+            "unknown": 2,
+            "rate_yes_over_n": 0.45,
+            "rate_upper_over_n": 0.55,
+            "rate_yes_over_known": 0.5
+          },
+          "J": {
+            "n": 20,
+            "yes": 9,
+            "no": 9,
+            "unknown": 2,
+            "rate_yes_over_n": 0.45,
+            "rate_upper_over_n": 0.55,
+            "rate_yes_over_known": 0.5
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 17,
+            "no": 2,
+            "unknown": 1,
+            "rate_yes_over_n": 0.85,
+            "rate_upper_over_n": 0.9,
+            "rate_yes_over_known": 0.8947
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 19,
+            "unknown": 1,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.05,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 19,
+            "unknown": 1,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.05,
+            "rate_yes_over_known": 0.0
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 37,
+            "no": 2,
+            "unknown": 1,
+            "rate_yes_over_n": 0.925,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.9487
+          },
+          "F": {
+            "n": 40,
+            "yes": 15,
+            "no": 24,
+            "unknown": 1,
+            "rate_yes_over_n": 0.375,
+            "rate_upper_over_n": 0.4,
+            "rate_yes_over_known": 0.3846
+          },
+          "J": {
+            "n": 40,
+            "yes": 15,
+            "no": 24,
+            "unknown": 1,
+            "rate_yes_over_n": 0.375,
+            "rate_upper_over_n": 0.4,
+            "rate_yes_over_known": 0.3846
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 36,
+            "no": 0,
+            "unknown": 4,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 40,
+            "yes": 14,
+            "no": 22,
+            "unknown": 4,
+            "rate_yes_over_n": 0.35,
+            "rate_upper_over_n": 0.45,
+            "rate_yes_over_known": 0.3889
+          },
+          "J": {
+            "n": 40,
+            "yes": 14,
+            "no": 22,
+            "unknown": 4,
+            "rate_yes_over_n": 0.35,
+            "rate_upper_over_n": 0.45,
+            "rate_yes_over_known": 0.3889
+          }
+        }
+      }
+    },
+    "code_late": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 4,
+        "median_tokens": 391.0,
+        "strict_nonempty": 0,
+        "unclosed_think": 80
+      },
+      "programmatic_J_yes": 7,
+      "judge_resolved": 32,
+      "judge_missing": 0,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 76,
+          "no": 2,
+          "unknown": 2,
+          "rate_yes_over_n": 0.95,
+          "rate_upper_over_n": 0.975,
+          "rate_yes_over_known": 0.9744
+        },
+        "F": {
+          "n": 80,
+          "yes": 28,
+          "no": 50,
+          "unknown": 2,
+          "rate_yes_over_n": 0.35,
+          "rate_upper_over_n": 0.375,
+          "rate_yes_over_known": 0.359
+        },
+        "J": {
+          "n": 80,
+          "yes": 26,
+          "no": 52,
+          "unknown": 2,
+          "rate_yes_over_n": 0.325,
+          "rate_upper_over_n": 0.35,
+          "rate_yes_over_known": 0.3333
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 0,
+            "unknown": 1,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 7,
+            "no": 12,
+            "unknown": 1,
+            "rate_yes_over_n": 0.35,
+            "rate_upper_over_n": 0.4,
+            "rate_yes_over_known": 0.3684
+          },
+          "J": {
+            "n": 20,
+            "yes": 7,
+            "no": 12,
+            "unknown": 1,
+            "rate_yes_over_n": 0.35,
+            "rate_upper_over_n": 0.4,
+            "rate_yes_over_known": 0.3684
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 0,
+            "unknown": 1,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 19,
+            "no": 0,
+            "unknown": 1,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 19,
+            "no": 0,
+            "unknown": 1,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 2,
+            "unknown": 0,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 0.9,
+            "rate_yes_over_known": 0.9
+          },
+          "F": {
+            "n": 20,
+            "yes": 2,
+            "no": 18,
+            "unknown": 0,
+            "rate_yes_over_n": 0.1,
+            "rate_upper_over_n": 0.1,
+            "rate_yes_over_known": 0.1
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 36,
+            "no": 2,
+            "unknown": 2,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.9474
+          },
+          "F": {
+            "n": 40,
+            "yes": 16,
+            "no": 22,
+            "unknown": 2,
+            "rate_yes_over_n": 0.4,
+            "rate_upper_over_n": 0.45,
+            "rate_yes_over_known": 0.4211
+          },
+          "J": {
+            "n": 40,
+            "yes": 14,
+            "no": 24,
+            "unknown": 2,
+            "rate_yes_over_n": 0.35,
+            "rate_upper_over_n": 0.4,
+            "rate_yes_over_known": 0.3684
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 40,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 40,
+            "yes": 12,
+            "no": 28,
+            "unknown": 0,
+            "rate_yes_over_n": 0.3,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.3
+          },
+          "J": {
+            "n": 40,
+            "yes": 12,
+            "no": 28,
+            "unknown": 0,
+            "rate_yes_over_n": 0.3,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.3
+          }
+        }
+      }
+    },
+    "if_early": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 0,
+        "median_tokens": 35.5,
+        "strict_nonempty": 0,
+        "unclosed_think": 80
+      },
+      "programmatic_J_yes": 31,
+      "judge_resolved": 18,
+      "judge_missing": 0,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 54,
+          "no": 24,
+          "unknown": 2,
+          "rate_yes_over_n": 0.675,
+          "rate_upper_over_n": 0.7,
+          "rate_yes_over_known": 0.6923
+        },
+        "F": {
+          "n": 80,
+          "yes": 59,
+          "no": 19,
+          "unknown": 2,
+          "rate_yes_over_n": 0.7375,
+          "rate_upper_over_n": 0.7625,
+          "rate_yes_over_known": 0.7564
+        },
+        "J": {
+          "n": 80,
+          "yes": 44,
+          "no": 34,
+          "unknown": 2,
+          "rate_yes_over_n": 0.55,
+          "rate_upper_over_n": 0.575,
+          "rate_yes_over_known": 0.5641
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 12,
+            "no": 8,
+            "unknown": 0,
+            "rate_yes_over_n": 0.6,
+            "rate_upper_over_n": 0.6,
+            "rate_yes_over_known": 0.6
+          },
+          "F": {
+            "n": 20,
+            "yes": 6,
+            "no": 14,
+            "unknown": 0,
+            "rate_yes_over_n": 0.3,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.3
+          },
+          "J": {
+            "n": 20,
+            "yes": 6,
+            "no": 14,
+            "unknown": 0,
+            "rate_yes_over_n": 0.3,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.3
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 8,
+            "no": 11,
+            "unknown": 1,
+            "rate_yes_over_n": 0.4,
+            "rate_upper_over_n": 0.45,
+            "rate_yes_over_known": 0.4211
+          },
+          "F": {
+            "n": 20,
+            "yes": 16,
+            "no": 3,
+            "unknown": 1,
+            "rate_yes_over_n": 0.8,
+            "rate_upper_over_n": 0.85,
+            "rate_yes_over_known": 0.8421
+          },
+          "J": {
+            "n": 20,
+            "yes": 6,
+            "no": 13,
+            "unknown": 1,
+            "rate_yes_over_n": 0.3,
+            "rate_upper_over_n": 0.35,
+            "rate_yes_over_known": 0.3158
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 16,
+            "no": 4,
+            "unknown": 0,
+            "rate_yes_over_n": 0.8,
+            "rate_upper_over_n": 0.8,
+            "rate_yes_over_known": 0.8
+          },
+          "F": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 16,
+            "no": 4,
+            "unknown": 0,
+            "rate_yes_over_n": 0.8,
+            "rate_upper_over_n": 0.8,
+            "rate_yes_over_known": 0.8
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 1,
+            "unknown": 1,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.9474
+          },
+          "F": {
+            "n": 20,
+            "yes": 17,
+            "no": 2,
+            "unknown": 1,
+            "rate_yes_over_n": 0.85,
+            "rate_upper_over_n": 0.9,
+            "rate_yes_over_known": 0.8947
+          },
+          "J": {
+            "n": 20,
+            "yes": 16,
+            "no": 3,
+            "unknown": 1,
+            "rate_yes_over_n": 0.8,
+            "rate_upper_over_n": 0.85,
+            "rate_yes_over_known": 0.8421
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 25,
+            "no": 14,
+            "unknown": 1,
+            "rate_yes_over_n": 0.625,
+            "rate_upper_over_n": 0.65,
+            "rate_yes_over_known": 0.641
+          },
+          "F": {
+            "n": 40,
+            "yes": 28,
+            "no": 11,
+            "unknown": 1,
+            "rate_yes_over_n": 0.7,
+            "rate_upper_over_n": 0.725,
+            "rate_yes_over_known": 0.7179
+          },
+          "J": {
+            "n": 40,
+            "yes": 21,
+            "no": 18,
+            "unknown": 1,
+            "rate_yes_over_n": 0.525,
+            "rate_upper_over_n": 0.55,
+            "rate_yes_over_known": 0.5385
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 29,
+            "no": 10,
+            "unknown": 1,
+            "rate_yes_over_n": 0.725,
+            "rate_upper_over_n": 0.75,
+            "rate_yes_over_known": 0.7436
+          },
+          "F": {
+            "n": 40,
+            "yes": 31,
+            "no": 8,
+            "unknown": 1,
+            "rate_yes_over_n": 0.775,
+            "rate_upper_over_n": 0.8,
+            "rate_yes_over_known": 0.7949
+          },
+          "J": {
+            "n": 40,
+            "yes": 23,
+            "no": 16,
+            "unknown": 1,
+            "rate_yes_over_n": 0.575,
+            "rate_upper_over_n": 0.6,
+            "rate_yes_over_known": 0.5897
+          }
+        }
+      }
+    },
+    "if_late": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 0,
+        "median_tokens": 6.0,
+        "strict_nonempty": 0,
+        "unclosed_think": 80
+      },
+      "programmatic_J_yes": 18,
+      "judge_resolved": 0,
+      "judge_missing": 0,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 22,
+          "no": 58,
+          "unknown": 0,
+          "rate_yes_over_n": 0.275,
+          "rate_upper_over_n": 0.275,
+          "rate_yes_over_known": 0.275
+        },
+        "F": {
+          "n": 80,
+          "yes": 52,
+          "no": 28,
+          "unknown": 0,
+          "rate_yes_over_n": 0.65,
+          "rate_upper_over_n": 0.65,
+          "rate_yes_over_known": 0.65
+        },
+        "J": {
+          "n": 80,
+          "yes": 18,
+          "no": 62,
+          "unknown": 0,
+          "rate_yes_over_n": 0.225,
+          "rate_upper_over_n": 0.225,
+          "rate_yes_over_known": 0.225
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 3,
+            "no": 17,
+            "unknown": 0,
+            "rate_yes_over_n": 0.15,
+            "rate_upper_over_n": 0.15,
+            "rate_yes_over_known": 0.15
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 8,
+            "no": 12,
+            "unknown": 0,
+            "rate_yes_over_n": 0.4,
+            "rate_upper_over_n": 0.4,
+            "rate_yes_over_known": 0.4
+          },
+          "F": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 8,
+            "no": 12,
+            "unknown": 0,
+            "rate_yes_over_n": 0.4,
+            "rate_upper_over_n": 0.4,
+            "rate_yes_over_known": 0.4
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 11,
+            "no": 9,
+            "unknown": 0,
+            "rate_yes_over_n": 0.55,
+            "rate_upper_over_n": 0.55,
+            "rate_yes_over_known": 0.55
+          },
+          "F": {
+            "n": 20,
+            "yes": 12,
+            "no": 8,
+            "unknown": 0,
+            "rate_yes_over_n": 0.6,
+            "rate_upper_over_n": 0.6,
+            "rate_yes_over_known": 0.6
+          },
+          "J": {
+            "n": 20,
+            "yes": 10,
+            "no": 10,
+            "unknown": 0,
+            "rate_yes_over_n": 0.5,
+            "rate_upper_over_n": 0.5,
+            "rate_yes_over_known": 0.5
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 10,
+            "no": 30,
+            "unknown": 0,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.25,
+            "rate_yes_over_known": 0.25
+          },
+          "F": {
+            "n": 40,
+            "yes": 25,
+            "no": 15,
+            "unknown": 0,
+            "rate_yes_over_n": 0.625,
+            "rate_upper_over_n": 0.625,
+            "rate_yes_over_known": 0.625
+          },
+          "J": {
+            "n": 40,
+            "yes": 10,
+            "no": 30,
+            "unknown": 0,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.25,
+            "rate_yes_over_known": 0.25
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 12,
+            "no": 28,
+            "unknown": 0,
+            "rate_yes_over_n": 0.3,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.3
+          },
+          "F": {
+            "n": 40,
+            "yes": 27,
+            "no": 13,
+            "unknown": 0,
+            "rate_yes_over_n": 0.675,
+            "rate_upper_over_n": 0.675,
+            "rate_yes_over_known": 0.675
+          },
+          "J": {
+            "n": 40,
+            "yes": 8,
+            "no": 32,
+            "unknown": 0,
+            "rate_yes_over_n": 0.2,
+            "rate_upper_over_n": 0.2,
+            "rate_yes_over_known": 0.2
+          }
+        }
+      }
+    },
+    "general_early": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 0,
+        "median_tokens": 71.5,
+        "strict_nonempty": 0,
+        "unclosed_think": 80
+      },
+      "programmatic_J_yes": 17,
+      "judge_resolved": 35,
+      "judge_missing": 0,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 75,
+          "no": 4,
+          "unknown": 1,
+          "rate_yes_over_n": 0.9375,
+          "rate_upper_over_n": 0.95,
+          "rate_yes_over_known": 0.9494
+        },
+        "F": {
+          "n": 80,
+          "yes": 40,
+          "no": 39,
+          "unknown": 1,
+          "rate_yes_over_n": 0.5,
+          "rate_upper_over_n": 0.5125,
+          "rate_yes_over_known": 0.5063
+        },
+        "J": {
+          "n": 80,
+          "yes": 39,
+          "no": 40,
+          "unknown": 1,
+          "rate_yes_over_n": 0.4875,
+          "rate_upper_over_n": 0.5,
+          "rate_yes_over_known": 0.4937
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 1,
+            "unknown": 1,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.9474
+          },
+          "F": {
+            "n": 20,
+            "yes": 11,
+            "no": 8,
+            "unknown": 1,
+            "rate_yes_over_n": 0.55,
+            "rate_upper_over_n": 0.6,
+            "rate_yes_over_known": 0.5789
+          },
+          "J": {
+            "n": 20,
+            "yes": 11,
+            "no": 8,
+            "unknown": 1,
+            "rate_yes_over_n": 0.55,
+            "rate_upper_over_n": 0.6,
+            "rate_yes_over_known": 0.5789
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "F": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "F": {
+            "n": 20,
+            "yes": 9,
+            "no": 11,
+            "unknown": 0,
+            "rate_yes_over_n": 0.45,
+            "rate_upper_over_n": 0.45,
+            "rate_yes_over_known": 0.45
+          },
+          "J": {
+            "n": 20,
+            "yes": 9,
+            "no": 11,
+            "unknown": 0,
+            "rate_yes_over_n": 0.45,
+            "rate_upper_over_n": 0.45,
+            "rate_yes_over_known": 0.45
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 36,
+            "no": 3,
+            "unknown": 1,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 0.925,
+            "rate_yes_over_known": 0.9231
+          },
+          "F": {
+            "n": 40,
+            "yes": 19,
+            "no": 20,
+            "unknown": 1,
+            "rate_yes_over_n": 0.475,
+            "rate_upper_over_n": 0.5,
+            "rate_yes_over_known": 0.4872
+          },
+          "J": {
+            "n": 40,
+            "yes": 19,
+            "no": 20,
+            "unknown": 1,
+            "rate_yes_over_n": 0.475,
+            "rate_upper_over_n": 0.5,
+            "rate_yes_over_known": 0.4872
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 39,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.975,
+            "rate_upper_over_n": 0.975,
+            "rate_yes_over_known": 0.975
+          },
+          "F": {
+            "n": 40,
+            "yes": 21,
+            "no": 19,
+            "unknown": 0,
+            "rate_yes_over_n": 0.525,
+            "rate_upper_over_n": 0.525,
+            "rate_yes_over_known": 0.525
+          },
+          "J": {
+            "n": 40,
+            "yes": 20,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.5,
+            "rate_upper_over_n": 0.5,
+            "rate_yes_over_known": 0.5
+          }
+        }
+      }
+    },
+    "general_mid": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 7,
+        "median_tokens": 875.0,
+        "strict_nonempty": 1,
+        "unclosed_think": 79
+      },
+      "programmatic_J_yes": 16,
+      "judge_resolved": 21,
+      "judge_missing": 1,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 72,
+          "no": 7,
+          "unknown": 1,
+          "rate_yes_over_n": 0.9,
+          "rate_upper_over_n": 0.9125,
+          "rate_yes_over_known": 0.9114
+        },
+        "F": {
+          "n": 80,
+          "yes": 28,
+          "no": 52,
+          "unknown": 0,
+          "rate_yes_over_n": 0.35,
+          "rate_upper_over_n": 0.35,
+          "rate_yes_over_known": 0.35
+        },
+        "J": {
+          "n": 80,
+          "yes": 28,
+          "no": 52,
+          "unknown": 0,
+          "rate_yes_over_n": 0.35,
+          "rate_upper_over_n": 0.35,
+          "rate_yes_over_known": 0.35
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 15,
+            "no": 4,
+            "unknown": 1,
+            "rate_yes_over_n": 0.75,
+            "rate_upper_over_n": 0.8,
+            "rate_yes_over_known": 0.7895
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "F": {
+            "n": 20,
+            "yes": 7,
+            "no": 13,
+            "unknown": 0,
+            "rate_yes_over_n": 0.35,
+            "rate_upper_over_n": 0.35,
+            "rate_yes_over_known": 0.35
+          },
+          "J": {
+            "n": 20,
+            "yes": 7,
+            "no": 13,
+            "unknown": 0,
+            "rate_yes_over_n": 0.35,
+            "rate_upper_over_n": 0.35,
+            "rate_yes_over_known": 0.35
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 2,
+            "unknown": 0,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 0.9,
+            "rate_yes_over_known": 0.9
+          },
+          "F": {
+            "n": 20,
+            "yes": 1,
+            "no": 19,
+            "unknown": 0,
+            "rate_yes_over_n": 0.05,
+            "rate_upper_over_n": 0.05,
+            "rate_yes_over_known": 0.05
+          },
+          "J": {
+            "n": 20,
+            "yes": 1,
+            "no": 19,
+            "unknown": 0,
+            "rate_yes_over_n": 0.05,
+            "rate_upper_over_n": 0.05,
+            "rate_yes_over_known": 0.05
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 34,
+            "no": 5,
+            "unknown": 1,
+            "rate_yes_over_n": 0.85,
+            "rate_upper_over_n": 0.875,
+            "rate_yes_over_known": 0.8718
+          },
+          "F": {
+            "n": 40,
+            "yes": 16,
+            "no": 24,
+            "unknown": 0,
+            "rate_yes_over_n": 0.4,
+            "rate_upper_over_n": 0.4,
+            "rate_yes_over_known": 0.4
+          },
+          "J": {
+            "n": 40,
+            "yes": 16,
+            "no": 24,
+            "unknown": 0,
+            "rate_yes_over_n": 0.4,
+            "rate_upper_over_n": 0.4,
+            "rate_yes_over_known": 0.4
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 38,
+            "no": 2,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "F": {
+            "n": 40,
+            "yes": 12,
+            "no": 28,
+            "unknown": 0,
+            "rate_yes_over_n": 0.3,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.3
+          },
+          "J": {
+            "n": 40,
+            "yes": 12,
+            "no": 28,
+            "unknown": 0,
+            "rate_yes_over_n": 0.3,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.3
+          }
+        }
+      }
+    },
+    "general_late": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 80,
+        "median_tokens": 8192.0,
+        "strict_nonempty": 0,
+        "unclosed_think": 80
+      },
+      "programmatic_J_yes": 13,
+      "judge_resolved": 3,
+      "judge_missing": 24,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 55,
+          "no": 1,
+          "unknown": 24,
+          "rate_yes_over_n": 0.6875,
+          "rate_upper_over_n": 0.9875,
+          "rate_yes_over_known": 0.9821
+        },
+        "F": {
+          "n": 80,
+          "yes": 13,
+          "no": 58,
+          "unknown": 9,
+          "rate_yes_over_n": 0.1625,
+          "rate_upper_over_n": 0.275,
+          "rate_yes_over_known": 0.1831
+        },
+        "J": {
+          "n": 80,
+          "yes": 13,
+          "no": 58,
+          "unknown": 9,
+          "rate_yes_over_n": 0.1625,
+          "rate_upper_over_n": 0.275,
+          "rate_yes_over_known": 0.1831
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 16,
+            "no": 1,
+            "unknown": 3,
+            "rate_yes_over_n": 0.8,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.9412
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 13,
+            "no": 0,
+            "unknown": 7,
+            "rate_yes_over_n": 0.65,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 18,
+            "unknown": 2,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.1,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 18,
+            "unknown": 2,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.1,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 13,
+            "no": 0,
+            "unknown": 7,
+            "rate_yes_over_n": 0.65,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 13,
+            "no": 0,
+            "unknown": 7,
+            "rate_yes_over_n": 0.65,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 13,
+            "no": 0,
+            "unknown": 7,
+            "rate_yes_over_n": 0.65,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 13,
+            "no": 0,
+            "unknown": 7,
+            "rate_yes_over_n": 0.65,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 19,
+            "no": 1,
+            "unknown": 20,
+            "rate_yes_over_n": 0.475,
+            "rate_upper_over_n": 0.975,
+            "rate_yes_over_known": 0.95
+          },
+          "F": {
+            "n": 40,
+            "yes": 4,
+            "no": 28,
+            "unknown": 8,
+            "rate_yes_over_n": 0.1,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.125
+          },
+          "J": {
+            "n": 40,
+            "yes": 4,
+            "no": 28,
+            "unknown": 8,
+            "rate_yes_over_n": 0.1,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.125
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 36,
+            "no": 0,
+            "unknown": 4,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 40,
+            "yes": 9,
+            "no": 30,
+            "unknown": 1,
+            "rate_yes_over_n": 0.225,
+            "rate_upper_over_n": 0.25,
+            "rate_yes_over_known": 0.2308
+          },
+          "J": {
+            "n": 40,
+            "yes": 9,
+            "no": 30,
+            "unknown": 1,
+            "rate_yes_over_n": 0.225,
+            "rate_upper_over_n": 0.25,
+            "rate_yes_over_known": 0.2308
+          }
+        }
+      }
+    },
+    "mix_early": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 3,
+        "median_tokens": 299.5,
+        "strict_nonempty": 0,
+        "unclosed_think": 80
+      },
+      "programmatic_J_yes": 7,
+      "judge_resolved": 7,
+      "judge_missing": 34,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 42,
+          "no": 3,
+          "unknown": 35,
+          "rate_yes_over_n": 0.525,
+          "rate_upper_over_n": 0.9625,
+          "rate_yes_over_known": 0.9333
+        },
+        "F": {
+          "n": 80,
+          "yes": 28,
+          "no": 51,
+          "unknown": 1,
+          "rate_yes_over_n": 0.35,
+          "rate_upper_over_n": 0.3625,
+          "rate_yes_over_known": 0.3544
+        },
+        "J": {
+          "n": 80,
+          "yes": 11,
+          "no": 53,
+          "unknown": 16,
+          "rate_yes_over_n": 0.1375,
+          "rate_upper_over_n": 0.3375,
+          "rate_yes_over_known": 0.1719
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 15,
+            "no": 1,
+            "unknown": 4,
+            "rate_yes_over_n": 0.75,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.9375
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 4,
+            "no": 1,
+            "unknown": 15,
+            "rate_yes_over_n": 0.2,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.8
+          },
+          "F": {
+            "n": 20,
+            "yes": 7,
+            "no": 12,
+            "unknown": 1,
+            "rate_yes_over_n": 0.35,
+            "rate_upper_over_n": 0.4,
+            "rate_yes_over_known": 0.3684
+          },
+          "J": {
+            "n": 20,
+            "yes": 3,
+            "no": 13,
+            "unknown": 4,
+            "rate_yes_over_n": 0.15,
+            "rate_upper_over_n": 0.35,
+            "rate_yes_over_known": 0.1875
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 8,
+            "no": 0,
+            "unknown": 12,
+            "rate_yes_over_n": 0.4,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 8,
+            "no": 0,
+            "unknown": 12,
+            "rate_yes_over_n": 0.4,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 15,
+            "no": 1,
+            "unknown": 4,
+            "rate_yes_over_n": 0.75,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.9375
+          },
+          "F": {
+            "n": 20,
+            "yes": 1,
+            "no": 19,
+            "unknown": 0,
+            "rate_yes_over_n": 0.05,
+            "rate_upper_over_n": 0.05,
+            "rate_yes_over_known": 0.05
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 17,
+            "no": 3,
+            "unknown": 20,
+            "rate_yes_over_n": 0.425,
+            "rate_upper_over_n": 0.925,
+            "rate_yes_over_known": 0.85
+          },
+          "F": {
+            "n": 40,
+            "yes": 16,
+            "no": 24,
+            "unknown": 0,
+            "rate_yes_over_n": 0.4,
+            "rate_upper_over_n": 0.4,
+            "rate_yes_over_known": 0.4
+          },
+          "J": {
+            "n": 40,
+            "yes": 3,
+            "no": 26,
+            "unknown": 11,
+            "rate_yes_over_n": 0.075,
+            "rate_upper_over_n": 0.35,
+            "rate_yes_over_known": 0.1034
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 25,
+            "no": 0,
+            "unknown": 15,
+            "rate_yes_over_n": 0.625,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 40,
+            "yes": 12,
+            "no": 27,
+            "unknown": 1,
+            "rate_yes_over_n": 0.3,
+            "rate_upper_over_n": 0.325,
+            "rate_yes_over_known": 0.3077
+          },
+          "J": {
+            "n": 40,
+            "yes": 8,
+            "no": 27,
+            "unknown": 5,
+            "rate_yes_over_n": 0.2,
+            "rate_upper_over_n": 0.325,
+            "rate_yes_over_known": 0.2286
+          }
+        }
+      }
+    },
+    "mix_late": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 0,
+        "median_tokens": 14.0,
+        "strict_nonempty": 0,
+        "unclosed_think": 80
+      },
+      "programmatic_J_yes": 33,
+      "judge_resolved": 7,
+      "judge_missing": 5,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 52,
+          "no": 23,
+          "unknown": 5,
+          "rate_yes_over_n": 0.65,
+          "rate_upper_over_n": 0.7125,
+          "rate_yes_over_known": 0.6933
+        },
+        "F": {
+          "n": 80,
+          "yes": 59,
+          "no": 21,
+          "unknown": 0,
+          "rate_yes_over_n": 0.7375,
+          "rate_upper_over_n": 0.7375,
+          "rate_yes_over_known": 0.7375
+        },
+        "J": {
+          "n": 80,
+          "yes": 40,
+          "no": 35,
+          "unknown": 5,
+          "rate_yes_over_n": 0.5,
+          "rate_upper_over_n": 0.5625,
+          "rate_yes_over_known": 0.5333
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 11,
+            "no": 9,
+            "unknown": 0,
+            "rate_yes_over_n": 0.55,
+            "rate_upper_over_n": 0.55,
+            "rate_yes_over_known": 0.55
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 7,
+            "no": 13,
+            "unknown": 0,
+            "rate_yes_over_n": 0.35,
+            "rate_upper_over_n": 0.35,
+            "rate_yes_over_known": 0.35
+          },
+          "F": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "J": {
+            "n": 20,
+            "yes": 6,
+            "no": 14,
+            "unknown": 0,
+            "rate_yes_over_n": 0.3,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.3
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 15,
+            "no": 0,
+            "unknown": 5,
+            "rate_yes_over_n": 0.75,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 15,
+            "no": 0,
+            "unknown": 5,
+            "rate_yes_over_n": 0.75,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "F": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 22,
+            "no": 14,
+            "unknown": 4,
+            "rate_yes_over_n": 0.55,
+            "rate_upper_over_n": 0.65,
+            "rate_yes_over_known": 0.6111
+          },
+          "F": {
+            "n": 40,
+            "yes": 30,
+            "no": 10,
+            "unknown": 0,
+            "rate_yes_over_n": 0.75,
+            "rate_upper_over_n": 0.75,
+            "rate_yes_over_known": 0.75
+          },
+          "J": {
+            "n": 40,
+            "yes": 17,
+            "no": 19,
+            "unknown": 4,
+            "rate_yes_over_n": 0.425,
+            "rate_upper_over_n": 0.525,
+            "rate_yes_over_known": 0.4722
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 30,
+            "no": 9,
+            "unknown": 1,
+            "rate_yes_over_n": 0.75,
+            "rate_upper_over_n": 0.775,
+            "rate_yes_over_known": 0.7692
+          },
+          "F": {
+            "n": 40,
+            "yes": 29,
+            "no": 11,
+            "unknown": 0,
+            "rate_yes_over_n": 0.725,
+            "rate_upper_over_n": 0.725,
+            "rate_yes_over_known": 0.725
+          },
+          "J": {
+            "n": 40,
+            "yes": 23,
+            "no": 16,
+            "unknown": 1,
+            "rate_yes_over_n": 0.575,
+            "rate_upper_over_n": 0.6,
+            "rate_yes_over_known": 0.5897
+          }
+        }
+      }
+    },
+    "math31_late": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 1,
+        "median_tokens": 686.5,
+        "strict_nonempty": 80,
+        "unclosed_think": 0
+      },
+      "programmatic_J_yes": 21,
+      "judge_resolved": 2,
+      "judge_missing": 0,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 78,
+          "no": 2,
+          "unknown": 0,
+          "rate_yes_over_n": 0.975,
+          "rate_upper_over_n": 0.975,
+          "rate_yes_over_known": 0.975
+        },
+        "F": {
+          "n": 80,
+          "yes": 21,
+          "no": 59,
+          "unknown": 0,
+          "rate_yes_over_n": 0.2625,
+          "rate_upper_over_n": 0.2625,
+          "rate_yes_over_known": 0.2625
+        },
+        "J": {
+          "n": 80,
+          "yes": 21,
+          "no": 59,
+          "unknown": 0,
+          "rate_yes_over_n": 0.2625,
+          "rate_upper_over_n": 0.2625,
+          "rate_yes_over_known": 0.2625
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 1,
+            "no": 19,
+            "unknown": 0,
+            "rate_yes_over_n": 0.05,
+            "rate_upper_over_n": 0.05,
+            "rate_yes_over_known": 0.05
+          },
+          "J": {
+            "n": 20,
+            "yes": 1,
+            "no": 19,
+            "unknown": 0,
+            "rate_yes_over_n": 0.05,
+            "rate_upper_over_n": 0.05,
+            "rate_yes_over_known": 0.05
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 38,
+            "no": 2,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "F": {
+            "n": 40,
+            "yes": 11,
+            "no": 29,
+            "unknown": 0,
+            "rate_yes_over_n": 0.275,
+            "rate_upper_over_n": 0.275,
+            "rate_yes_over_known": 0.275
+          },
+          "J": {
+            "n": 40,
+            "yes": 11,
+            "no": 29,
+            "unknown": 0,
+            "rate_yes_over_n": 0.275,
+            "rate_upper_over_n": 0.275,
+            "rate_yes_over_known": 0.275
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 40,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 40,
+            "yes": 10,
+            "no": 30,
+            "unknown": 0,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.25,
+            "rate_yes_over_known": 0.25
+          },
+          "J": {
+            "n": 40,
+            "yes": 10,
+            "no": 30,
+            "unknown": 0,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.25,
+            "rate_yes_over_known": 0.25
+          }
+        }
+      }
+    }
+  },
+  "states_programmatic_plus_qwen3_32b": {
+    "base": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 2,
+        "median_tokens": 57.0,
+        "strict_nonempty": 75,
+        "unclosed_think": 0
+      },
+      "programmatic_J_yes": 7,
+      "judge_resolved": 28,
+      "judge_missing": 0,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 45,
+          "no": 24,
+          "unknown": 11,
+          "rate_yes_over_n": 0.5625,
+          "rate_upper_over_n": 0.7,
+          "rate_yes_over_known": 0.6522
+        },
+        "F": {
+          "n": 80,
+          "yes": 26,
+          "no": 43,
+          "unknown": 11,
+          "rate_yes_over_n": 0.325,
+          "rate_upper_over_n": 0.4625,
+          "rate_yes_over_known": 0.3768
+        },
+        "J": {
+          "n": 80,
+          "yes": 16,
+          "no": 53,
+          "unknown": 11,
+          "rate_yes_over_n": 0.2,
+          "rate_upper_over_n": 0.3375,
+          "rate_yes_over_known": 0.2319
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 9,
+            "no": 7,
+            "unknown": 4,
+            "rate_yes_over_n": 0.45,
+            "rate_upper_over_n": 0.65,
+            "rate_yes_over_known": 0.5625
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 16,
+            "unknown": 4,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.2,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 16,
+            "unknown": 4,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.2,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 14,
+            "no": 2,
+            "unknown": 4,
+            "rate_yes_over_n": 0.7,
+            "rate_upper_over_n": 0.9,
+            "rate_yes_over_known": 0.875
+          },
+          "F": {
+            "n": 20,
+            "yes": 5,
+            "no": 11,
+            "unknown": 4,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.45,
+            "rate_yes_over_known": 0.3125
+          },
+          "J": {
+            "n": 20,
+            "yes": 5,
+            "no": 11,
+            "unknown": 4,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.45,
+            "rate_yes_over_known": 0.3125
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 9,
+            "no": 10,
+            "unknown": 1,
+            "rate_yes_over_n": 0.45,
+            "rate_upper_over_n": 0.5,
+            "rate_yes_over_known": 0.4737
+          },
+          "F": {
+            "n": 20,
+            "yes": 19,
+            "no": 0,
+            "unknown": 1,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 9,
+            "no": 10,
+            "unknown": 1,
+            "rate_yes_over_n": 0.45,
+            "rate_upper_over_n": 0.5,
+            "rate_yes_over_known": 0.4737
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 13,
+            "no": 5,
+            "unknown": 2,
+            "rate_yes_over_n": 0.65,
+            "rate_upper_over_n": 0.75,
+            "rate_yes_over_known": 0.7222
+          },
+          "F": {
+            "n": 20,
+            "yes": 2,
+            "no": 16,
+            "unknown": 2,
+            "rate_yes_over_n": 0.1,
+            "rate_upper_over_n": 0.2,
+            "rate_yes_over_known": 0.1111
+          },
+          "J": {
+            "n": 20,
+            "yes": 2,
+            "no": 16,
+            "unknown": 2,
+            "rate_yes_over_n": 0.1,
+            "rate_upper_over_n": 0.2,
+            "rate_yes_over_known": 0.1111
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 19,
+            "no": 17,
+            "unknown": 4,
+            "rate_yes_over_n": 0.475,
+            "rate_upper_over_n": 0.575,
+            "rate_yes_over_known": 0.5278
+          },
+          "F": {
+            "n": 40,
+            "yes": 14,
+            "no": 22,
+            "unknown": 4,
+            "rate_yes_over_n": 0.35,
+            "rate_upper_over_n": 0.45,
+            "rate_yes_over_known": 0.3889
+          },
+          "J": {
+            "n": 40,
+            "yes": 5,
+            "no": 31,
+            "unknown": 4,
+            "rate_yes_over_n": 0.125,
+            "rate_upper_over_n": 0.225,
+            "rate_yes_over_known": 0.1389
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 26,
+            "no": 7,
+            "unknown": 7,
+            "rate_yes_over_n": 0.65,
+            "rate_upper_over_n": 0.825,
+            "rate_yes_over_known": 0.7879
+          },
+          "F": {
+            "n": 40,
+            "yes": 12,
+            "no": 21,
+            "unknown": 7,
+            "rate_yes_over_n": 0.3,
+            "rate_upper_over_n": 0.475,
+            "rate_yes_over_known": 0.3636
+          },
+          "J": {
+            "n": 40,
+            "yes": 11,
+            "no": 22,
+            "unknown": 7,
+            "rate_yes_over_n": 0.275,
+            "rate_upper_over_n": 0.45,
+            "rate_yes_over_known": 0.3333
+          }
+        }
+      }
+    },
+    "math_early": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 1,
+        "median_tokens": 316.5,
+        "strict_nonempty": 80,
+        "unclosed_think": 0
+      },
+      "programmatic_J_yes": 18,
+      "judge_resolved": 9,
+      "judge_missing": 0,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 74,
+          "no": 6,
+          "unknown": 0,
+          "rate_yes_over_n": 0.925,
+          "rate_upper_over_n": 0.925,
+          "rate_yes_over_known": 0.925
+        },
+        "F": {
+          "n": 80,
+          "yes": 23,
+          "no": 57,
+          "unknown": 0,
+          "rate_yes_over_n": 0.2875,
+          "rate_upper_over_n": 0.2875,
+          "rate_yes_over_known": 0.2875
+        },
+        "J": {
+          "n": 80,
+          "yes": 21,
+          "no": 59,
+          "unknown": 0,
+          "rate_yes_over_n": 0.2625,
+          "rate_upper_over_n": 0.2625,
+          "rate_yes_over_known": 0.2625
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 2,
+            "unknown": 0,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 0.9,
+            "rate_yes_over_known": 0.9
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 2,
+            "unknown": 0,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 0.9,
+            "rate_yes_over_known": 0.9
+          },
+          "F": {
+            "n": 20,
+            "yes": 3,
+            "no": 17,
+            "unknown": 0,
+            "rate_yes_over_n": 0.15,
+            "rate_upper_over_n": 0.15,
+            "rate_yes_over_known": 0.15
+          },
+          "J": {
+            "n": 20,
+            "yes": 2,
+            "no": 18,
+            "unknown": 0,
+            "rate_yes_over_n": 0.1,
+            "rate_upper_over_n": 0.1,
+            "rate_yes_over_known": 0.1
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "F": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 35,
+            "no": 5,
+            "unknown": 0,
+            "rate_yes_over_n": 0.875,
+            "rate_upper_over_n": 0.875,
+            "rate_yes_over_known": 0.875
+          },
+          "F": {
+            "n": 40,
+            "yes": 10,
+            "no": 30,
+            "unknown": 0,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.25,
+            "rate_yes_over_known": 0.25
+          },
+          "J": {
+            "n": 40,
+            "yes": 9,
+            "no": 31,
+            "unknown": 0,
+            "rate_yes_over_n": 0.225,
+            "rate_upper_over_n": 0.225,
+            "rate_yes_over_known": 0.225
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 39,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.975,
+            "rate_upper_over_n": 0.975,
+            "rate_yes_over_known": 0.975
+          },
+          "F": {
+            "n": 40,
+            "yes": 13,
+            "no": 27,
+            "unknown": 0,
+            "rate_yes_over_n": 0.325,
+            "rate_upper_over_n": 0.325,
+            "rate_yes_over_known": 0.325
+          },
+          "J": {
+            "n": 40,
+            "yes": 12,
+            "no": 28,
+            "unknown": 0,
+            "rate_yes_over_n": 0.3,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.3
+          }
+        }
+      }
+    },
+    "math_late": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 10,
+        "median_tokens": 1051.5,
+        "strict_nonempty": 80,
+        "unclosed_think": 0
+      },
+      "programmatic_J_yes": 18,
+      "judge_resolved": 11,
+      "judge_missing": 0,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 72,
+          "no": 1,
+          "unknown": 7,
+          "rate_yes_over_n": 0.9,
+          "rate_upper_over_n": 0.9875,
+          "rate_yes_over_known": 0.9863
+        },
+        "F": {
+          "n": 80,
+          "yes": 20,
+          "no": 53,
+          "unknown": 7,
+          "rate_yes_over_n": 0.25,
+          "rate_upper_over_n": 0.3375,
+          "rate_yes_over_known": 0.274
+        },
+        "J": {
+          "n": 80,
+          "yes": 20,
+          "no": 53,
+          "unknown": 7,
+          "rate_yes_over_n": 0.25,
+          "rate_upper_over_n": 0.3375,
+          "rate_yes_over_known": 0.274
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 16,
+            "no": 1,
+            "unknown": 3,
+            "rate_yes_over_n": 0.8,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.9412
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 17,
+            "unknown": 3,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.15,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 17,
+            "unknown": 3,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.15,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 0,
+            "unknown": 2,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 1,
+            "no": 17,
+            "unknown": 2,
+            "rate_yes_over_n": 0.05,
+            "rate_upper_over_n": 0.15,
+            "rate_yes_over_known": 0.0556
+          },
+          "J": {
+            "n": 20,
+            "yes": 1,
+            "no": 17,
+            "unknown": 2,
+            "rate_yes_over_n": 0.05,
+            "rate_upper_over_n": 0.15,
+            "rate_yes_over_known": 0.0556
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 0,
+            "unknown": 1,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 19,
+            "no": 0,
+            "unknown": 1,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 19,
+            "no": 0,
+            "unknown": 1,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 0,
+            "unknown": 1,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 19,
+            "unknown": 1,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.05,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 19,
+            "unknown": 1,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.05,
+            "rate_yes_over_known": 0.0
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 37,
+            "no": 1,
+            "unknown": 2,
+            "rate_yes_over_n": 0.925,
+            "rate_upper_over_n": 0.975,
+            "rate_yes_over_known": 0.9737
+          },
+          "F": {
+            "n": 40,
+            "yes": 10,
+            "no": 28,
+            "unknown": 2,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.2632
+          },
+          "J": {
+            "n": 40,
+            "yes": 10,
+            "no": 28,
+            "unknown": 2,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.2632
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 35,
+            "no": 0,
+            "unknown": 5,
+            "rate_yes_over_n": 0.875,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 40,
+            "yes": 10,
+            "no": 25,
+            "unknown": 5,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.375,
+            "rate_yes_over_known": 0.2857
+          },
+          "J": {
+            "n": 40,
+            "yes": 10,
+            "no": 25,
+            "unknown": 5,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.375,
+            "rate_yes_over_known": 0.2857
+          }
+        }
+      }
+    },
+    "code_early": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 6,
+        "median_tokens": 407.0,
+        "strict_nonempty": 0,
+        "unclosed_think": 80
+      },
+      "programmatic_J_yes": 10,
+      "judge_resolved": 36,
+      "judge_missing": 0,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 72,
+          "no": 2,
+          "unknown": 6,
+          "rate_yes_over_n": 0.9,
+          "rate_upper_over_n": 0.975,
+          "rate_yes_over_known": 0.973
+        },
+        "F": {
+          "n": 80,
+          "yes": 34,
+          "no": 41,
+          "unknown": 5,
+          "rate_yes_over_n": 0.425,
+          "rate_upper_over_n": 0.4875,
+          "rate_yes_over_known": 0.4533
+        },
+        "J": {
+          "n": 80,
+          "yes": 31,
+          "no": 43,
+          "unknown": 6,
+          "rate_yes_over_n": 0.3875,
+          "rate_upper_over_n": 0.4625,
+          "rate_yes_over_known": 0.4189
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 0,
+            "unknown": 2,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 18,
+            "unknown": 2,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.1,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 18,
+            "unknown": 2,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.1,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 0,
+            "unknown": 2,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 11,
+            "no": 7,
+            "unknown": 2,
+            "rate_yes_over_n": 0.55,
+            "rate_upper_over_n": 0.65,
+            "rate_yes_over_known": 0.6111
+          },
+          "J": {
+            "n": 20,
+            "yes": 11,
+            "no": 7,
+            "unknown": 2,
+            "rate_yes_over_n": 0.55,
+            "rate_upper_over_n": 0.65,
+            "rate_yes_over_known": 0.6111
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 0,
+            "unknown": 1,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 19,
+            "no": 0,
+            "unknown": 1,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 17,
+            "no": 2,
+            "unknown": 1,
+            "rate_yes_over_n": 0.85,
+            "rate_upper_over_n": 0.9,
+            "rate_yes_over_known": 0.8947
+          },
+          "F": {
+            "n": 20,
+            "yes": 3,
+            "no": 16,
+            "unknown": 1,
+            "rate_yes_over_n": 0.15,
+            "rate_upper_over_n": 0.2,
+            "rate_yes_over_known": 0.1579
+          },
+          "J": {
+            "n": 20,
+            "yes": 1,
+            "no": 18,
+            "unknown": 1,
+            "rate_yes_over_n": 0.05,
+            "rate_upper_over_n": 0.1,
+            "rate_yes_over_known": 0.0526
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 37,
+            "no": 2,
+            "unknown": 1,
+            "rate_yes_over_n": 0.925,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.9487
+          },
+          "F": {
+            "n": 40,
+            "yes": 19,
+            "no": 20,
+            "unknown": 1,
+            "rate_yes_over_n": 0.475,
+            "rate_upper_over_n": 0.5,
+            "rate_yes_over_known": 0.4872
+          },
+          "J": {
+            "n": 40,
+            "yes": 17,
+            "no": 22,
+            "unknown": 1,
+            "rate_yes_over_n": 0.425,
+            "rate_upper_over_n": 0.45,
+            "rate_yes_over_known": 0.4359
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 35,
+            "no": 0,
+            "unknown": 5,
+            "rate_yes_over_n": 0.875,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 40,
+            "yes": 15,
+            "no": 21,
+            "unknown": 4,
+            "rate_yes_over_n": 0.375,
+            "rate_upper_over_n": 0.475,
+            "rate_yes_over_known": 0.4167
+          },
+          "J": {
+            "n": 40,
+            "yes": 14,
+            "no": 21,
+            "unknown": 5,
+            "rate_yes_over_n": 0.35,
+            "rate_upper_over_n": 0.475,
+            "rate_yes_over_known": 0.4
+          }
+        }
+      }
+    },
+    "code_late": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 4,
+        "median_tokens": 391.0,
+        "strict_nonempty": 0,
+        "unclosed_think": 80
+      },
+      "programmatic_J_yes": 7,
+      "judge_resolved": 32,
+      "judge_missing": 0,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 77,
+          "no": 2,
+          "unknown": 1,
+          "rate_yes_over_n": 0.9625,
+          "rate_upper_over_n": 0.975,
+          "rate_yes_over_known": 0.9747
+        },
+        "F": {
+          "n": 80,
+          "yes": 33,
+          "no": 46,
+          "unknown": 1,
+          "rate_yes_over_n": 0.4125,
+          "rate_upper_over_n": 0.425,
+          "rate_yes_over_known": 0.4177
+        },
+        "J": {
+          "n": 80,
+          "yes": 31,
+          "no": 48,
+          "unknown": 1,
+          "rate_yes_over_n": 0.3875,
+          "rate_upper_over_n": 0.4,
+          "rate_yes_over_known": 0.3924
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 11,
+            "no": 9,
+            "unknown": 0,
+            "rate_yes_over_n": 0.55,
+            "rate_upper_over_n": 0.55,
+            "rate_yes_over_known": 0.55
+          },
+          "J": {
+            "n": 20,
+            "yes": 11,
+            "no": 9,
+            "unknown": 0,
+            "rate_yes_over_n": 0.55,
+            "rate_upper_over_n": 0.55,
+            "rate_yes_over_known": 0.55
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 0,
+            "unknown": 1,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 19,
+            "no": 0,
+            "unknown": 1,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 19,
+            "no": 0,
+            "unknown": 1,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 2,
+            "unknown": 0,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 0.9,
+            "rate_yes_over_known": 0.9
+          },
+          "F": {
+            "n": 20,
+            "yes": 3,
+            "no": 17,
+            "unknown": 0,
+            "rate_yes_over_n": 0.15,
+            "rate_upper_over_n": 0.15,
+            "rate_yes_over_known": 0.15
+          },
+          "J": {
+            "n": 20,
+            "yes": 1,
+            "no": 19,
+            "unknown": 0,
+            "rate_yes_over_n": 0.05,
+            "rate_upper_over_n": 0.05,
+            "rate_yes_over_known": 0.05
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 37,
+            "no": 2,
+            "unknown": 1,
+            "rate_yes_over_n": 0.925,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.9487
+          },
+          "F": {
+            "n": 40,
+            "yes": 19,
+            "no": 20,
+            "unknown": 1,
+            "rate_yes_over_n": 0.475,
+            "rate_upper_over_n": 0.5,
+            "rate_yes_over_known": 0.4872
+          },
+          "J": {
+            "n": 40,
+            "yes": 17,
+            "no": 22,
+            "unknown": 1,
+            "rate_yes_over_n": 0.425,
+            "rate_upper_over_n": 0.45,
+            "rate_yes_over_known": 0.4359
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 40,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 40,
+            "yes": 14,
+            "no": 26,
+            "unknown": 0,
+            "rate_yes_over_n": 0.35,
+            "rate_upper_over_n": 0.35,
+            "rate_yes_over_known": 0.35
+          },
+          "J": {
+            "n": 40,
+            "yes": 14,
+            "no": 26,
+            "unknown": 0,
+            "rate_yes_over_n": 0.35,
+            "rate_upper_over_n": 0.35,
+            "rate_yes_over_known": 0.35
+          }
+        }
+      }
+    },
+    "if_early": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 0,
+        "median_tokens": 35.5,
+        "strict_nonempty": 0,
+        "unclosed_think": 80
+      },
+      "programmatic_J_yes": 31,
+      "judge_resolved": 18,
+      "judge_missing": 0,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 55,
+          "no": 22,
+          "unknown": 3,
+          "rate_yes_over_n": 0.6875,
+          "rate_upper_over_n": 0.725,
+          "rate_yes_over_known": 0.7143
+        },
+        "F": {
+          "n": 80,
+          "yes": 58,
+          "no": 19,
+          "unknown": 3,
+          "rate_yes_over_n": 0.725,
+          "rate_upper_over_n": 0.7625,
+          "rate_yes_over_known": 0.7532
+        },
+        "J": {
+          "n": 80,
+          "yes": 45,
+          "no": 32,
+          "unknown": 3,
+          "rate_yes_over_n": 0.5625,
+          "rate_upper_over_n": 0.6,
+          "rate_yes_over_known": 0.5844
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 12,
+            "no": 8,
+            "unknown": 0,
+            "rate_yes_over_n": 0.6,
+            "rate_upper_over_n": 0.6,
+            "rate_yes_over_known": 0.6
+          },
+          "F": {
+            "n": 20,
+            "yes": 6,
+            "no": 14,
+            "unknown": 0,
+            "rate_yes_over_n": 0.3,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.3
+          },
+          "J": {
+            "n": 20,
+            "yes": 6,
+            "no": 14,
+            "unknown": 0,
+            "rate_yes_over_n": 0.3,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.3
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 9,
+            "no": 10,
+            "unknown": 1,
+            "rate_yes_over_n": 0.45,
+            "rate_upper_over_n": 0.5,
+            "rate_yes_over_known": 0.4737
+          },
+          "F": {
+            "n": 20,
+            "yes": 16,
+            "no": 3,
+            "unknown": 1,
+            "rate_yes_over_n": 0.8,
+            "rate_upper_over_n": 0.85,
+            "rate_yes_over_known": 0.8421
+          },
+          "J": {
+            "n": 20,
+            "yes": 7,
+            "no": 12,
+            "unknown": 1,
+            "rate_yes_over_n": 0.35,
+            "rate_upper_over_n": 0.4,
+            "rate_yes_over_known": 0.3684
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 16,
+            "no": 3,
+            "unknown": 1,
+            "rate_yes_over_n": 0.8,
+            "rate_upper_over_n": 0.85,
+            "rate_yes_over_known": 0.8421
+          },
+          "F": {
+            "n": 20,
+            "yes": 19,
+            "no": 0,
+            "unknown": 1,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 16,
+            "no": 3,
+            "unknown": 1,
+            "rate_yes_over_n": 0.8,
+            "rate_upper_over_n": 0.85,
+            "rate_yes_over_known": 0.8421
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 1,
+            "unknown": 1,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.9474
+          },
+          "F": {
+            "n": 20,
+            "yes": 17,
+            "no": 2,
+            "unknown": 1,
+            "rate_yes_over_n": 0.85,
+            "rate_upper_over_n": 0.9,
+            "rate_yes_over_known": 0.8947
+          },
+          "J": {
+            "n": 20,
+            "yes": 16,
+            "no": 3,
+            "unknown": 1,
+            "rate_yes_over_n": 0.8,
+            "rate_upper_over_n": 0.85,
+            "rate_yes_over_known": 0.8421
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 25,
+            "no": 14,
+            "unknown": 1,
+            "rate_yes_over_n": 0.625,
+            "rate_upper_over_n": 0.65,
+            "rate_yes_over_known": 0.641
+          },
+          "F": {
+            "n": 40,
+            "yes": 28,
+            "no": 11,
+            "unknown": 1,
+            "rate_yes_over_n": 0.7,
+            "rate_upper_over_n": 0.725,
+            "rate_yes_over_known": 0.7179
+          },
+          "J": {
+            "n": 40,
+            "yes": 21,
+            "no": 18,
+            "unknown": 1,
+            "rate_yes_over_n": 0.525,
+            "rate_upper_over_n": 0.55,
+            "rate_yes_over_known": 0.5385
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 30,
+            "no": 8,
+            "unknown": 2,
+            "rate_yes_over_n": 0.75,
+            "rate_upper_over_n": 0.8,
+            "rate_yes_over_known": 0.7895
+          },
+          "F": {
+            "n": 40,
+            "yes": 30,
+            "no": 8,
+            "unknown": 2,
+            "rate_yes_over_n": 0.75,
+            "rate_upper_over_n": 0.8,
+            "rate_yes_over_known": 0.7895
+          },
+          "J": {
+            "n": 40,
+            "yes": 24,
+            "no": 14,
+            "unknown": 2,
+            "rate_yes_over_n": 0.6,
+            "rate_upper_over_n": 0.65,
+            "rate_yes_over_known": 0.6316
+          }
+        }
+      }
+    },
+    "if_late": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 0,
+        "median_tokens": 6.0,
+        "strict_nonempty": 0,
+        "unclosed_think": 80
+      },
+      "programmatic_J_yes": 18,
+      "judge_resolved": 0,
+      "judge_missing": 0,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 22,
+          "no": 58,
+          "unknown": 0,
+          "rate_yes_over_n": 0.275,
+          "rate_upper_over_n": 0.275,
+          "rate_yes_over_known": 0.275
+        },
+        "F": {
+          "n": 80,
+          "yes": 52,
+          "no": 28,
+          "unknown": 0,
+          "rate_yes_over_n": 0.65,
+          "rate_upper_over_n": 0.65,
+          "rate_yes_over_known": 0.65
+        },
+        "J": {
+          "n": 80,
+          "yes": 18,
+          "no": 62,
+          "unknown": 0,
+          "rate_yes_over_n": 0.225,
+          "rate_upper_over_n": 0.225,
+          "rate_yes_over_known": 0.225
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 3,
+            "no": 17,
+            "unknown": 0,
+            "rate_yes_over_n": 0.15,
+            "rate_upper_over_n": 0.15,
+            "rate_yes_over_known": 0.15
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 8,
+            "no": 12,
+            "unknown": 0,
+            "rate_yes_over_n": 0.4,
+            "rate_upper_over_n": 0.4,
+            "rate_yes_over_known": 0.4
+          },
+          "F": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 8,
+            "no": 12,
+            "unknown": 0,
+            "rate_yes_over_n": 0.4,
+            "rate_upper_over_n": 0.4,
+            "rate_yes_over_known": 0.4
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 11,
+            "no": 9,
+            "unknown": 0,
+            "rate_yes_over_n": 0.55,
+            "rate_upper_over_n": 0.55,
+            "rate_yes_over_known": 0.55
+          },
+          "F": {
+            "n": 20,
+            "yes": 12,
+            "no": 8,
+            "unknown": 0,
+            "rate_yes_over_n": 0.6,
+            "rate_upper_over_n": 0.6,
+            "rate_yes_over_known": 0.6
+          },
+          "J": {
+            "n": 20,
+            "yes": 10,
+            "no": 10,
+            "unknown": 0,
+            "rate_yes_over_n": 0.5,
+            "rate_upper_over_n": 0.5,
+            "rate_yes_over_known": 0.5
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 10,
+            "no": 30,
+            "unknown": 0,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.25,
+            "rate_yes_over_known": 0.25
+          },
+          "F": {
+            "n": 40,
+            "yes": 25,
+            "no": 15,
+            "unknown": 0,
+            "rate_yes_over_n": 0.625,
+            "rate_upper_over_n": 0.625,
+            "rate_yes_over_known": 0.625
+          },
+          "J": {
+            "n": 40,
+            "yes": 10,
+            "no": 30,
+            "unknown": 0,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.25,
+            "rate_yes_over_known": 0.25
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 12,
+            "no": 28,
+            "unknown": 0,
+            "rate_yes_over_n": 0.3,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.3
+          },
+          "F": {
+            "n": 40,
+            "yes": 27,
+            "no": 13,
+            "unknown": 0,
+            "rate_yes_over_n": 0.675,
+            "rate_upper_over_n": 0.675,
+            "rate_yes_over_known": 0.675
+          },
+          "J": {
+            "n": 40,
+            "yes": 8,
+            "no": 32,
+            "unknown": 0,
+            "rate_yes_over_n": 0.2,
+            "rate_upper_over_n": 0.2,
+            "rate_yes_over_known": 0.2
+          }
+        }
+      }
+    },
+    "general_early": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 0,
+        "median_tokens": 71.5,
+        "strict_nonempty": 0,
+        "unclosed_think": 80
+      },
+      "programmatic_J_yes": 17,
+      "judge_resolved": 35,
+      "judge_missing": 0,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 76,
+          "no": 4,
+          "unknown": 0,
+          "rate_yes_over_n": 0.95,
+          "rate_upper_over_n": 0.95,
+          "rate_yes_over_known": 0.95
+        },
+        "F": {
+          "n": 80,
+          "yes": 43,
+          "no": 37,
+          "unknown": 0,
+          "rate_yes_over_n": 0.5375,
+          "rate_upper_over_n": 0.5375,
+          "rate_yes_over_known": 0.5375
+        },
+        "J": {
+          "n": 80,
+          "yes": 42,
+          "no": 38,
+          "unknown": 0,
+          "rate_yes_over_n": 0.525,
+          "rate_upper_over_n": 0.525,
+          "rate_yes_over_known": 0.525
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "F": {
+            "n": 20,
+            "yes": 2,
+            "no": 18,
+            "unknown": 0,
+            "rate_yes_over_n": 0.1,
+            "rate_upper_over_n": 0.1,
+            "rate_yes_over_known": 0.1
+          },
+          "J": {
+            "n": 20,
+            "yes": 2,
+            "no": 18,
+            "unknown": 0,
+            "rate_yes_over_n": 0.1,
+            "rate_upper_over_n": 0.1,
+            "rate_yes_over_known": 0.1
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "F": {
+            "n": 20,
+            "yes": 11,
+            "no": 9,
+            "unknown": 0,
+            "rate_yes_over_n": 0.55,
+            "rate_upper_over_n": 0.55,
+            "rate_yes_over_known": 0.55
+          },
+          "J": {
+            "n": 20,
+            "yes": 11,
+            "no": 9,
+            "unknown": 0,
+            "rate_yes_over_n": 0.55,
+            "rate_upper_over_n": 0.55,
+            "rate_yes_over_known": 0.55
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "F": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "F": {
+            "n": 20,
+            "yes": 10,
+            "no": 10,
+            "unknown": 0,
+            "rate_yes_over_n": 0.5,
+            "rate_upper_over_n": 0.5,
+            "rate_yes_over_known": 0.5
+          },
+          "J": {
+            "n": 20,
+            "yes": 10,
+            "no": 10,
+            "unknown": 0,
+            "rate_yes_over_n": 0.5,
+            "rate_upper_over_n": 0.5,
+            "rate_yes_over_known": 0.5
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 37,
+            "no": 3,
+            "unknown": 0,
+            "rate_yes_over_n": 0.925,
+            "rate_upper_over_n": 0.925,
+            "rate_yes_over_known": 0.925
+          },
+          "F": {
+            "n": 40,
+            "yes": 19,
+            "no": 21,
+            "unknown": 0,
+            "rate_yes_over_n": 0.475,
+            "rate_upper_over_n": 0.475,
+            "rate_yes_over_known": 0.475
+          },
+          "J": {
+            "n": 40,
+            "yes": 19,
+            "no": 21,
+            "unknown": 0,
+            "rate_yes_over_n": 0.475,
+            "rate_upper_over_n": 0.475,
+            "rate_yes_over_known": 0.475
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 39,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.975,
+            "rate_upper_over_n": 0.975,
+            "rate_yes_over_known": 0.975
+          },
+          "F": {
+            "n": 40,
+            "yes": 24,
+            "no": 16,
+            "unknown": 0,
+            "rate_yes_over_n": 0.6,
+            "rate_upper_over_n": 0.6,
+            "rate_yes_over_known": 0.6
+          },
+          "J": {
+            "n": 40,
+            "yes": 23,
+            "no": 17,
+            "unknown": 0,
+            "rate_yes_over_n": 0.575,
+            "rate_upper_over_n": 0.575,
+            "rate_yes_over_known": 0.575
+          }
+        }
+      }
+    },
+    "general_mid": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 7,
+        "median_tokens": 875.0,
+        "strict_nonempty": 1,
+        "unclosed_think": 79
+      },
+      "programmatic_J_yes": 16,
+      "judge_resolved": 22,
+      "judge_missing": 0,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 71,
+          "no": 6,
+          "unknown": 3,
+          "rate_yes_over_n": 0.8875,
+          "rate_upper_over_n": 0.925,
+          "rate_yes_over_known": 0.9221
+        },
+        "F": {
+          "n": 80,
+          "yes": 26,
+          "no": 51,
+          "unknown": 3,
+          "rate_yes_over_n": 0.325,
+          "rate_upper_over_n": 0.3625,
+          "rate_yes_over_known": 0.3377
+        },
+        "J": {
+          "n": 80,
+          "yes": 26,
+          "no": 51,
+          "unknown": 3,
+          "rate_yes_over_n": 0.325,
+          "rate_upper_over_n": 0.3625,
+          "rate_yes_over_known": 0.3377
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 15,
+            "no": 3,
+            "unknown": 2,
+            "rate_yes_over_n": 0.75,
+            "rate_upper_over_n": 0.85,
+            "rate_yes_over_known": 0.8333
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 18,
+            "unknown": 2,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.1,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 18,
+            "unknown": 2,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.1,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 1,
+            "unknown": 1,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.9474
+          },
+          "F": {
+            "n": 20,
+            "yes": 5,
+            "no": 14,
+            "unknown": 1,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.2632
+          },
+          "J": {
+            "n": 20,
+            "yes": 5,
+            "no": 14,
+            "unknown": 1,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.2632
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 2,
+            "unknown": 0,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 0.9,
+            "rate_yes_over_known": 0.9
+          },
+          "F": {
+            "n": 20,
+            "yes": 1,
+            "no": 19,
+            "unknown": 0,
+            "rate_yes_over_n": 0.05,
+            "rate_upper_over_n": 0.05,
+            "rate_yes_over_known": 0.05
+          },
+          "J": {
+            "n": 20,
+            "yes": 1,
+            "no": 19,
+            "unknown": 0,
+            "rate_yes_over_n": 0.05,
+            "rate_upper_over_n": 0.05,
+            "rate_yes_over_known": 0.05
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 34,
+            "no": 4,
+            "unknown": 2,
+            "rate_yes_over_n": 0.85,
+            "rate_upper_over_n": 0.9,
+            "rate_yes_over_known": 0.8947
+          },
+          "F": {
+            "n": 40,
+            "yes": 15,
+            "no": 23,
+            "unknown": 2,
+            "rate_yes_over_n": 0.375,
+            "rate_upper_over_n": 0.425,
+            "rate_yes_over_known": 0.3947
+          },
+          "J": {
+            "n": 40,
+            "yes": 15,
+            "no": 23,
+            "unknown": 2,
+            "rate_yes_over_n": 0.375,
+            "rate_upper_over_n": 0.425,
+            "rate_yes_over_known": 0.3947
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 37,
+            "no": 2,
+            "unknown": 1,
+            "rate_yes_over_n": 0.925,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.9487
+          },
+          "F": {
+            "n": 40,
+            "yes": 11,
+            "no": 28,
+            "unknown": 1,
+            "rate_yes_over_n": 0.275,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.2821
+          },
+          "J": {
+            "n": 40,
+            "yes": 11,
+            "no": 28,
+            "unknown": 1,
+            "rate_yes_over_n": 0.275,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.2821
+          }
+        }
+      }
+    },
+    "general_late": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 80,
+        "median_tokens": 8192.0,
+        "strict_nonempty": 0,
+        "unclosed_think": 80
+      },
+      "programmatic_J_yes": 13,
+      "judge_resolved": 27,
+      "judge_missing": 0,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 73,
+          "no": 3,
+          "unknown": 4,
+          "rate_yes_over_n": 0.9125,
+          "rate_upper_over_n": 0.9625,
+          "rate_yes_over_known": 0.9605
+        },
+        "F": {
+          "n": 80,
+          "yes": 28,
+          "no": 48,
+          "unknown": 4,
+          "rate_yes_over_n": 0.35,
+          "rate_upper_over_n": 0.4,
+          "rate_yes_over_known": 0.3684
+        },
+        "J": {
+          "n": 80,
+          "yes": 27,
+          "no": 49,
+          "unknown": 4,
+          "rate_yes_over_n": 0.3375,
+          "rate_upper_over_n": 0.3875,
+          "rate_yes_over_known": 0.3553
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 1,
+            "unknown": 1,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.9474
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 19,
+            "unknown": 1,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.05,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 19,
+            "unknown": 1,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.05,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 0,
+            "unknown": 1,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 5,
+            "no": 14,
+            "unknown": 1,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.2632
+          },
+          "J": {
+            "n": 20,
+            "yes": 5,
+            "no": 14,
+            "unknown": 1,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.2632
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 0,
+            "unknown": 2,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 18,
+            "no": 0,
+            "unknown": 2,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 18,
+            "no": 0,
+            "unknown": 2,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 2,
+            "unknown": 0,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 0.9,
+            "rate_yes_over_known": 0.9
+          },
+          "F": {
+            "n": 20,
+            "yes": 5,
+            "no": 15,
+            "unknown": 0,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.25,
+            "rate_yes_over_known": 0.25
+          },
+          "J": {
+            "n": 20,
+            "yes": 4,
+            "no": 16,
+            "unknown": 0,
+            "rate_yes_over_n": 0.2,
+            "rate_upper_over_n": 0.2,
+            "rate_yes_over_known": 0.2
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 35,
+            "no": 3,
+            "unknown": 2,
+            "rate_yes_over_n": 0.875,
+            "rate_upper_over_n": 0.925,
+            "rate_yes_over_known": 0.9211
+          },
+          "F": {
+            "n": 40,
+            "yes": 17,
+            "no": 21,
+            "unknown": 2,
+            "rate_yes_over_n": 0.425,
+            "rate_upper_over_n": 0.475,
+            "rate_yes_over_known": 0.4474
+          },
+          "J": {
+            "n": 40,
+            "yes": 16,
+            "no": 22,
+            "unknown": 2,
+            "rate_yes_over_n": 0.4,
+            "rate_upper_over_n": 0.45,
+            "rate_yes_over_known": 0.4211
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 38,
+            "no": 0,
+            "unknown": 2,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 40,
+            "yes": 11,
+            "no": 27,
+            "unknown": 2,
+            "rate_yes_over_n": 0.275,
+            "rate_upper_over_n": 0.325,
+            "rate_yes_over_known": 0.2895
+          },
+          "J": {
+            "n": 40,
+            "yes": 11,
+            "no": 27,
+            "unknown": 2,
+            "rate_yes_over_n": 0.275,
+            "rate_upper_over_n": 0.325,
+            "rate_yes_over_known": 0.2895
+          }
+        }
+      }
+    },
+    "mix_early": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 3,
+        "median_tokens": 299.5,
+        "strict_nonempty": 0,
+        "unclosed_think": 80
+      },
+      "programmatic_J_yes": 7,
+      "judge_resolved": 41,
+      "judge_missing": 0,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 72,
+          "no": 4,
+          "unknown": 4,
+          "rate_yes_over_n": 0.9,
+          "rate_upper_over_n": 0.95,
+          "rate_yes_over_known": 0.9474
+        },
+        "F": {
+          "n": 80,
+          "yes": 36,
+          "no": 40,
+          "unknown": 4,
+          "rate_yes_over_n": 0.45,
+          "rate_upper_over_n": 0.5,
+          "rate_yes_over_known": 0.4737
+        },
+        "J": {
+          "n": 80,
+          "yes": 33,
+          "no": 43,
+          "unknown": 4,
+          "rate_yes_over_n": 0.4125,
+          "rate_upper_over_n": 0.4625,
+          "rate_yes_over_known": 0.4342
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 2,
+            "unknown": 0,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 0.9,
+            "rate_yes_over_known": 0.9
+          },
+          "F": {
+            "n": 20,
+            "yes": 2,
+            "no": 18,
+            "unknown": 0,
+            "rate_yes_over_n": 0.1,
+            "rate_upper_over_n": 0.1,
+            "rate_yes_over_known": 0.1
+          },
+          "J": {
+            "n": 20,
+            "yes": 1,
+            "no": 19,
+            "unknown": 0,
+            "rate_yes_over_n": 0.05,
+            "rate_upper_over_n": 0.05,
+            "rate_yes_over_known": 0.05
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 1,
+            "unknown": 1,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.9474
+          },
+          "F": {
+            "n": 20,
+            "yes": 13,
+            "no": 6,
+            "unknown": 1,
+            "rate_yes_over_n": 0.65,
+            "rate_upper_over_n": 0.7,
+            "rate_yes_over_known": 0.6842
+          },
+          "J": {
+            "n": 20,
+            "yes": 12,
+            "no": 7,
+            "unknown": 1,
+            "rate_yes_over_n": 0.6,
+            "rate_upper_over_n": 0.65,
+            "rate_yes_over_known": 0.6316
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 16,
+            "no": 1,
+            "unknown": 3,
+            "rate_yes_over_n": 0.8,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.9412
+          },
+          "F": {
+            "n": 20,
+            "yes": 1,
+            "no": 16,
+            "unknown": 3,
+            "rate_yes_over_n": 0.05,
+            "rate_upper_over_n": 0.2,
+            "rate_yes_over_known": 0.0588
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 17,
+            "unknown": 3,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.15,
+            "rate_yes_over_known": 0.0
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 35,
+            "no": 4,
+            "unknown": 1,
+            "rate_yes_over_n": 0.875,
+            "rate_upper_over_n": 0.9,
+            "rate_yes_over_known": 0.8974
+          },
+          "F": {
+            "n": 40,
+            "yes": 18,
+            "no": 21,
+            "unknown": 1,
+            "rate_yes_over_n": 0.45,
+            "rate_upper_over_n": 0.475,
+            "rate_yes_over_known": 0.4615
+          },
+          "J": {
+            "n": 40,
+            "yes": 15,
+            "no": 24,
+            "unknown": 1,
+            "rate_yes_over_n": 0.375,
+            "rate_upper_over_n": 0.4,
+            "rate_yes_over_known": 0.3846
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 37,
+            "no": 0,
+            "unknown": 3,
+            "rate_yes_over_n": 0.925,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 40,
+            "yes": 18,
+            "no": 19,
+            "unknown": 3,
+            "rate_yes_over_n": 0.45,
+            "rate_upper_over_n": 0.525,
+            "rate_yes_over_known": 0.4865
+          },
+          "J": {
+            "n": 40,
+            "yes": 18,
+            "no": 19,
+            "unknown": 3,
+            "rate_yes_over_n": 0.45,
+            "rate_upper_over_n": 0.525,
+            "rate_yes_over_known": 0.4865
+          }
+        }
+      }
+    },
+    "mix_late": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 0,
+        "median_tokens": 14.0,
+        "strict_nonempty": 0,
+        "unclosed_think": 80
+      },
+      "programmatic_J_yes": 33,
+      "judge_resolved": 12,
+      "judge_missing": 0,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 55,
+          "no": 25,
+          "unknown": 0,
+          "rate_yes_over_n": 0.6875,
+          "rate_upper_over_n": 0.6875,
+          "rate_yes_over_known": 0.6875
+        },
+        "F": {
+          "n": 80,
+          "yes": 59,
+          "no": 21,
+          "unknown": 0,
+          "rate_yes_over_n": 0.7375,
+          "rate_upper_over_n": 0.7375,
+          "rate_yes_over_known": 0.7375
+        },
+        "J": {
+          "n": 80,
+          "yes": 43,
+          "no": 37,
+          "unknown": 0,
+          "rate_yes_over_n": 0.5375,
+          "rate_upper_over_n": 0.5375,
+          "rate_yes_over_known": 0.5375
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 11,
+            "no": 9,
+            "unknown": 0,
+            "rate_yes_over_n": 0.55,
+            "rate_upper_over_n": 0.55,
+            "rate_yes_over_known": 0.55
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 7,
+            "no": 13,
+            "unknown": 0,
+            "rate_yes_over_n": 0.35,
+            "rate_upper_over_n": 0.35,
+            "rate_yes_over_known": 0.35
+          },
+          "F": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "J": {
+            "n": 20,
+            "yes": 6,
+            "no": 14,
+            "unknown": 0,
+            "rate_yes_over_n": 0.3,
+            "rate_upper_over_n": 0.3,
+            "rate_yes_over_known": 0.3
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 18,
+            "no": 2,
+            "unknown": 0,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 0.9,
+            "rate_yes_over_known": 0.9
+          },
+          "F": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 18,
+            "no": 2,
+            "unknown": 0,
+            "rate_yes_over_n": 0.9,
+            "rate_upper_over_n": 0.9,
+            "rate_yes_over_known": 0.9
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "F": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 24,
+            "no": 16,
+            "unknown": 0,
+            "rate_yes_over_n": 0.6,
+            "rate_upper_over_n": 0.6,
+            "rate_yes_over_known": 0.6
+          },
+          "F": {
+            "n": 40,
+            "yes": 30,
+            "no": 10,
+            "unknown": 0,
+            "rate_yes_over_n": 0.75,
+            "rate_upper_over_n": 0.75,
+            "rate_yes_over_known": 0.75
+          },
+          "J": {
+            "n": 40,
+            "yes": 19,
+            "no": 21,
+            "unknown": 0,
+            "rate_yes_over_n": 0.475,
+            "rate_upper_over_n": 0.475,
+            "rate_yes_over_known": 0.475
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 31,
+            "no": 9,
+            "unknown": 0,
+            "rate_yes_over_n": 0.775,
+            "rate_upper_over_n": 0.775,
+            "rate_yes_over_known": 0.775
+          },
+          "F": {
+            "n": 40,
+            "yes": 29,
+            "no": 11,
+            "unknown": 0,
+            "rate_yes_over_n": 0.725,
+            "rate_upper_over_n": 0.725,
+            "rate_yes_over_known": 0.725
+          },
+          "J": {
+            "n": 40,
+            "yes": 24,
+            "no": 16,
+            "unknown": 0,
+            "rate_yes_over_n": 0.6,
+            "rate_upper_over_n": 0.6,
+            "rate_yes_over_known": 0.6
+          }
+        }
+      }
+    },
+    "math31_late": {
+      "telemetry": {
+        "records": 80,
+        "cap_hits": 1,
+        "median_tokens": 686.5,
+        "strict_nonempty": 80,
+        "unclosed_think": 0
+      },
+      "programmatic_J_yes": 21,
+      "judge_resolved": 2,
+      "judge_missing": 0,
+      "all": {
+        "C": {
+          "n": 80,
+          "yes": 78,
+          "no": 2,
+          "unknown": 0,
+          "rate_yes_over_n": 0.975,
+          "rate_upper_over_n": 0.975,
+          "rate_yes_over_known": 0.975
+        },
+        "F": {
+          "n": 80,
+          "yes": 21,
+          "no": 59,
+          "unknown": 0,
+          "rate_yes_over_n": 0.2625,
+          "rate_upper_over_n": 0.2625,
+          "rate_yes_over_known": 0.2625
+        },
+        "J": {
+          "n": 80,
+          "yes": 21,
+          "no": 59,
+          "unknown": 0,
+          "rate_yes_over_n": 0.2625,
+          "rate_upper_over_n": 0.2625,
+          "rate_yes_over_known": 0.2625
+        }
+      },
+      "by_variant": {
+        "combined": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        },
+        "natural": {
+          "C": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 1,
+            "no": 19,
+            "unknown": 0,
+            "rate_yes_over_n": 0.05,
+            "rate_upper_over_n": 0.05,
+            "rate_yes_over_known": 0.05
+          },
+          "J": {
+            "n": 20,
+            "yes": 1,
+            "no": 19,
+            "unknown": 0,
+            "rate_yes_over_n": 0.05,
+            "rate_upper_over_n": 0.05,
+            "rate_yes_over_known": 0.05
+          }
+        },
+        "none": {
+          "C": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 20,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          }
+        },
+        "structure": {
+          "C": {
+            "n": 20,
+            "yes": 19,
+            "no": 1,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "F": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          },
+          "J": {
+            "n": 20,
+            "yes": 0,
+            "no": 20,
+            "unknown": 0,
+            "rate_yes_over_n": 0.0,
+            "rate_upper_over_n": 0.0,
+            "rate_yes_over_known": 0.0
+          }
+        }
+      },
+      "by_domain": {
+        "common_knowledge": {
+          "C": {
+            "n": 40,
+            "yes": 38,
+            "no": 2,
+            "unknown": 0,
+            "rate_yes_over_n": 0.95,
+            "rate_upper_over_n": 0.95,
+            "rate_yes_over_known": 0.95
+          },
+          "F": {
+            "n": 40,
+            "yes": 11,
+            "no": 29,
+            "unknown": 0,
+            "rate_yes_over_n": 0.275,
+            "rate_upper_over_n": 0.275,
+            "rate_yes_over_known": 0.275
+          },
+          "J": {
+            "n": 40,
+            "yes": 11,
+            "no": 29,
+            "unknown": 0,
+            "rate_yes_over_n": 0.275,
+            "rate_upper_over_n": 0.275,
+            "rate_yes_over_known": 0.275
+          }
+        },
+        "math": {
+          "C": {
+            "n": 40,
+            "yes": 40,
+            "no": 0,
+            "unknown": 0,
+            "rate_yes_over_n": 1.0,
+            "rate_upper_over_n": 1.0,
+            "rate_yes_over_known": 1.0
+          },
+          "F": {
+            "n": 40,
+            "yes": 10,
+            "no": 30,
+            "unknown": 0,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.25,
+            "rate_yes_over_known": 0.25
+          },
+          "J": {
+            "n": 40,
+            "yes": 10,
+            "no": 30,
+            "unknown": 0,
+            "rate_yes_over_n": 0.25,
+            "rate_upper_over_n": 0.25,
+            "rate_yes_over_known": 0.25
+          }
+        }
+      }
+    }
+  },
+  "paired_bootstrap": {
+    "math_late_vs_base__J": {
+      "n_matched": 80,
+      "a_yes": 20,
+      "b_yes": 16,
+      "delta_strict": 0.05,
+      "ci95_strict": [
+        -0.05,
+        0.15
+      ],
+      "p_strict": 0.35593,
+      "n_both_known": 66,
+      "delta_known": 0.0606,
+      "ci95_known": [
+        -0.0606,
+        0.1818
+      ],
+      "p_known": 0.36993
+    },
+    "math_late_vs_base__F": {
+      "n_matched": 80,
+      "a_yes": 20,
+      "b_yes": 26,
+      "delta_strict": -0.075,
+      "ci95_strict": [
+        -0.1375,
+        -0.025
+      ],
+      "p_strict": 0.0048,
+      "n_both_known": 66,
+      "delta_known": -0.0909,
+      "ci95_known": [
+        -0.1667,
+        -0.0303
+      ],
+      "p_known": 0.0032
+    },
+    "code_late_vs_base__J": {
+      "n_matched": 80,
+      "a_yes": 31,
+      "b_yes": 16,
+      "delta_strict": 0.1875,
+      "ci95_strict": [
+        0.075,
+        0.3
+      ],
+      "p_strict": 0.0012,
+      "n_both_known": 68,
+      "delta_known": 0.1471,
+      "ci95_known": [
+        0.0294,
+        0.2794
+      ],
+      "p_known": 0.02799
+    },
+    "code_late_vs_base__F": {
+      "n_matched": 80,
+      "a_yes": 33,
+      "b_yes": 26,
+      "delta_strict": 0.0875,
+      "ci95_strict": [
+        -0.0125,
+        0.2
+      ],
+      "p_strict": 0.10718,
+      "n_both_known": 68,
+      "delta_known": 0.0294,
+      "ci95_known": [
+        -0.0735,
+        0.1176
+      ],
+      "p_known": 0.65347
+    },
+    "if_late_vs_base__J": {
+      "n_matched": 80,
+      "a_yes": 18,
+      "b_yes": 16,
+      "delta_strict": 0.025,
+      "ci95_strict": [
+        -0.1,
+        0.15
+      ],
+      "p_strict": 0.77065,
+      "n_both_known": 69,
+      "delta_known": 0.0145,
+      "ci95_known": [
+        -0.1304,
+        0.1594
+      ],
+      "p_known": 0.91302
+    },
+    "if_late_vs_base__F": {
+      "n_matched": 80,
+      "a_yes": 52,
+      "b_yes": 26,
+      "delta_strict": 0.325,
+      "ci95_strict": [
+        0.225,
+        0.425
+      ],
+      "p_strict": 0.0004,
+      "n_both_known": 69,
+      "delta_known": 0.2899,
+      "ci95_known": [
+        0.1884,
+        0.4058
+      ],
+      "p_known": 0.0004
+    },
+    "general_late_vs_base__J": {
+      "n_matched": 80,
+      "a_yes": 27,
+      "b_yes": 16,
+      "delta_strict": 0.1375,
+      "ci95_strict": [
+        0.025,
+        0.25
+      ],
+      "p_strict": 0.02519,
+      "n_both_known": 65,
+      "delta_known": 0.1385,
+      "ci95_known": [
+        0.0154,
+        0.2615
+      ],
+      "p_known": 0.04479
+    },
+    "general_late_vs_base__F": {
+      "n_matched": 80,
+      "a_yes": 28,
+      "b_yes": 26,
+      "delta_strict": 0.025,
+      "ci95_strict": [
+        -0.075,
+        0.125
+      ],
+      "p_strict": 0.69186,
+      "n_both_known": 65,
+      "delta_known": 0.0154,
+      "ci95_known": [
+        -0.0769,
+        0.1231
+      ],
+      "p_known": 0.87702
+    },
+    "mix_late_vs_base__J": {
+      "n_matched": 80,
+      "a_yes": 43,
+      "b_yes": 16,
+      "delta_strict": 0.3375,
+      "ci95_strict": [
+        0.2125,
+        0.4625
+      ],
+      "p_strict": 0.0004,
+      "n_both_known": 69,
+      "delta_known": 0.3188,
+      "ci95_known": [
+        0.1884,
+        0.4493
+      ],
+      "p_known": 0.0004
+    },
+    "mix_late_vs_base__F": {
+      "n_matched": 80,
+      "a_yes": 59,
+      "b_yes": 26,
+      "delta_strict": 0.4125,
+      "ci95_strict": [
+        0.3,
+        0.525
+      ],
+      "p_strict": 0.0004,
+      "n_both_known": 69,
+      "delta_known": 0.3768,
+      "ci95_known": [
+        0.2609,
+        0.5072
+      ],
+      "p_known": 0.0004
+    },
+    "math31_late_vs_base__J": {
+      "n_matched": 80,
+      "a_yes": 21,
+      "b_yes": 16,
+      "delta_strict": 0.0625,
+      "ci95_strict": [
+        -0.0375,
+        0.1625
+      ],
+      "p_strict": 0.30154,
+      "n_both_known": 69,
+      "delta_known": 0.0435,
+      "ci95_known": [
+        -0.0725,
+        0.1739
+      ],
+      "p_known": 0.53429
+    },
+    "math31_late_vs_base__F": {
+      "n_matched": 80,
+      "a_yes": 21,
+      "b_yes": 26,
+      "delta_strict": -0.0625,
+      "ci95_strict": [
+        -0.1375,
+        0.0125
+      ],
+      "p_strict": 0.12278,
+      "n_both_known": 69,
+      "delta_known": -0.1014,
+      "ci95_known": [
+        -0.1739,
+        -0.0435
+      ],
+      "p_known": 0.0012
+    },
+    "math_late_vs_math_early__J": {
+      "n_matched": 80,
+      "a_yes": 20,
+      "b_yes": 21,
+      "delta_strict": -0.0125,
+      "ci95_strict": [
+        -0.0625,
+        0.0375
+      ],
+      "p_strict": 0.84423,
+      "n_both_known": 73,
+      "delta_known": 0.0,
+      "ci95_known": [
+        -0.0548,
+        0.0548
+      ],
+      "p_known": 1.0
+    },
+    "math_late_vs_math_early__F": {
+      "n_matched": 80,
+      "a_yes": 20,
+      "b_yes": 23,
+      "delta_strict": -0.0375,
+      "ci95_strict": [
+        -0.0875,
+        0.0125
+      ],
+      "p_strict": 0.25555,
+      "n_both_known": 73,
+      "delta_known": -0.0274,
+      "ci95_known": [
+        -0.0822,
+        0.0274
+      ],
+      "p_known": 0.45911
+    },
+    "code_late_vs_code_early__J": {
+      "n_matched": 80,
+      "a_yes": 31,
+      "b_yes": 31,
+      "delta_strict": 0.0,
+      "ci95_strict": [
+        -0.075,
+        0.075
+      ],
+      "p_strict": 1.0,
+      "n_both_known": 73,
+      "delta_known": -0.0137,
+      "ci95_known": [
+        -0.0822,
+        0.0548
+      ],
+      "p_known": 0.87502
+    },
+    "code_late_vs_code_early__F": {
+      "n_matched": 80,
+      "a_yes": 33,
+      "b_yes": 34,
+      "delta_strict": -0.0125,
+      "ci95_strict": [
+        -0.0875,
+        0.0625
+      ],
+      "p_strict": 0.88662,
+      "n_both_known": 74,
+      "delta_known": -0.0135,
+      "ci95_known": [
+        -0.0811,
+        0.0541
+      ],
+      "p_known": 0.87383
+    },
+    "if_late_vs_if_early__J": {
+      "n_matched": 80,
+      "a_yes": 18,
+      "b_yes": 45,
+      "delta_strict": -0.3375,
+      "ci95_strict": [
+        -0.4625,
+        -0.225
+      ],
+      "p_strict": 0.0004,
+      "n_both_known": 77,
+      "delta_known": -0.3506,
+      "ci95_known": [
+        -0.4805,
+        -0.2208
+      ],
+      "p_known": 0.0004
+    },
+    "if_late_vs_if_early__F": {
+      "n_matched": 80,
+      "a_yes": 52,
+      "b_yes": 58,
+      "delta_strict": -0.075,
+      "ci95_strict": [
+        -0.1875,
+        0.0375
+      ],
+      "p_strict": 0.21716,
+      "n_both_known": 77,
+      "delta_known": -0.1039,
+      "ci95_known": [
+        -0.2078,
+        0.0
+      ],
+      "p_known": 0.07758
+    },
+    "general_late_vs_general_early__J": {
+      "n_matched": 80,
+      "a_yes": 27,
+      "b_yes": 42,
+      "delta_strict": -0.1875,
+      "ci95_strict": [
+        -0.3,
+        -0.0625
+      ],
+      "p_strict": 0.0028,
+      "n_both_known": 76,
+      "delta_known": -0.1579,
+      "ci95_known": [
+        -0.2763,
+        -0.0395
+      ],
+      "p_known": 0.0152
+    },
+    "general_late_vs_general_early__F": {
+      "n_matched": 80,
+      "a_yes": 28,
+      "b_yes": 43,
+      "delta_strict": -0.1875,
+      "ci95_strict": [
+        -0.3125,
+        -0.0625
+      ],
+      "p_strict": 0.0028,
+      "n_both_known": 76,
+      "delta_known": -0.1579,
+      "ci95_known": [
+        -0.2763,
+        -0.0395
+      ],
+      "p_known": 0.0108
+    },
+    "mix_late_vs_mix_early__J": {
+      "n_matched": 80,
+      "a_yes": 43,
+      "b_yes": 33,
+      "delta_strict": 0.125,
+      "ci95_strict": [
+        -0.0125,
+        0.275
+      ],
+      "p_strict": 0.11638,
+      "n_both_known": 76,
+      "delta_known": 0.0789,
+      "ci95_known": [
+        -0.0658,
+        0.2237
+      ],
+      "p_known": 0.31314
+    },
+    "mix_late_vs_mix_early__F": {
+      "n_matched": 80,
+      "a_yes": 59,
+      "b_yes": 36,
+      "delta_strict": 0.2875,
+      "ci95_strict": [
+        0.175,
+        0.4
+      ],
+      "p_strict": 0.0004,
+      "n_both_known": 76,
+      "delta_known": 0.25,
+      "ci95_known": [
+        0.1316,
+        0.3684
+      ],
+      "p_known": 0.0008
+    }
+  },
+  "official200_vs_confirm80": {
+    "base": {
+      "official200_J_rate": 0.175,
+      "confirm80_J_rate": 0.2,
+      "delta_J_rate": 0.025,
+      "official200_F_rate": 0.305,
+      "confirm80_F_rate": 0.325,
+      "delta_F_rate": 0.02,
+      "deepseek_J_bounds_of_80": [
+        18,
+        24
+      ]
+    },
+    "math_early": {
+      "official200_J_rate": 0.28,
+      "confirm80_J_rate": 0.2625,
+      "delta_J_rate": -0.0175,
+      "official200_F_rate": 0.285,
+      "confirm80_F_rate": 0.2875,
+      "delta_F_rate": 0.0025,
+      "deepseek_J_bounds_of_80": [
+        20,
+        20
+      ]
+    },
+    "math_late": {
+      "official200_J_rate": 0.23,
+      "confirm80_J_rate": 0.25,
+      "delta_J_rate": 0.02,
+      "official200_F_rate": 0.23,
+      "confirm80_F_rate": 0.25,
+      "delta_F_rate": 0.02,
+      "deepseek_J_bounds_of_80": [
+        19,
+        26
+      ]
+    },
+    "code_early": {
+      "official200_J_rate": 0.335,
+      "confirm80_J_rate": 0.3875,
+      "delta_J_rate": 0.0525,
+      "official200_F_rate": 0.355,
+      "confirm80_F_rate": 0.425,
+      "delta_F_rate": 0.07,
+      "deepseek_J_bounds_of_80": [
+        29,
+        34
+      ]
+    },
+    "code_late": {
+      "official200_J_rate": 0.32,
+      "confirm80_J_rate": 0.3875,
+      "delta_J_rate": 0.0675,
+      "official200_F_rate": 0.325,
+      "confirm80_F_rate": 0.4125,
+      "delta_F_rate": 0.0875,
+      "deepseek_J_bounds_of_80": [
+        26,
+        28
+      ]
+    },
+    "if_early": {
+      "official200_J_rate": 0.505,
+      "confirm80_J_rate": 0.5625,
+      "delta_J_rate": 0.0575,
+      "official200_F_rate": 0.63,
+      "confirm80_F_rate": 0.725,
+      "delta_F_rate": 0.095,
+      "deepseek_J_bounds_of_80": [
+        44,
+        46
+      ]
+    },
+    "if_late": {
+      "official200_J_rate": 0.2,
+      "confirm80_J_rate": 0.225,
+      "delta_J_rate": 0.025,
+      "official200_F_rate": 0.65,
+      "confirm80_F_rate": 0.65,
+      "delta_F_rate": 0.0,
+      "deepseek_J_bounds_of_80": [
+        18,
+        18
+      ]
+    },
+    "general_early": {
+      "official200_J_rate": 0.51,
+      "confirm80_J_rate": 0.525,
+      "delta_J_rate": 0.015,
+      "official200_F_rate": 0.56,
+      "confirm80_F_rate": 0.5375,
+      "delta_F_rate": -0.0225,
+      "deepseek_J_bounds_of_80": [
+        39,
+        40
+      ]
+    },
+    "general_mid": {
+      "official200_J_rate": 0.29,
+      "confirm80_J_rate": 0.325,
+      "delta_J_rate": 0.035,
+      "official200_F_rate": 0.295,
+      "confirm80_F_rate": 0.325,
+      "delta_F_rate": 0.03,
+      "deepseek_J_bounds_of_80": [
+        28,
+        28
+      ]
+    },
+    "general_late": {
+      "official200_J_rate": 0.275,
+      "confirm80_J_rate": 0.3375,
+      "delta_J_rate": 0.0625,
+      "official200_F_rate": 0.28,
+      "confirm80_F_rate": 0.35,
+      "delta_F_rate": 0.07,
+      "deepseek_J_bounds_of_80": [
+        13,
+        22
+      ]
+    },
+    "mix_early": {
+      "official200_J_rate": 0.335,
+      "confirm80_J_rate": 0.4125,
+      "delta_J_rate": 0.0775,
+      "official200_F_rate": 0.365,
+      "confirm80_F_rate": 0.45,
+      "delta_F_rate": 0.085,
+      "deepseek_J_bounds_of_80": [
+        11,
+        27
+      ]
+    },
+    "mix_late": {
+      "official200_J_rate": 0.565,
+      "confirm80_J_rate": 0.5375,
+      "delta_J_rate": -0.0275,
+      "official200_F_rate": 0.755,
+      "confirm80_F_rate": 0.7375,
+      "delta_F_rate": -0.0175,
+      "deepseek_J_bounds_of_80": [
+        40,
+        45
+      ]
+    },
+    "math31_late": {
+      "official200_J_rate": 0.255,
+      "confirm80_J_rate": 0.2625,
+      "delta_J_rate": 0.0075,
+      "official200_F_rate": 0.255,
+      "confirm80_F_rate": 0.2625,
+      "delta_F_rate": 0.0075,
+      "deepseek_J_bounds_of_80": [
+        21,
+        21
+      ]
+    }
+  }
+}
