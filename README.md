@@ -70,7 +70,7 @@ python3 reproduce_all.py
 ## Keeping It Honest
 
 - **Second seed, held-out `Confirm-80`, & unseen split:** Six endpoints rerun across all 790 prompts (`seed = 2`, `4,740` outputs) match Seed 1 closely (`r = 0.999` median length, `all McNemar p >= 0.21`). Held-out `Confirm-80` (`1,040` outputs) tracks Official-200 at `r = 0.97`. Unseen XSTest (`380` prompts) matches full XSTest (`450`) within `1.67` pp across all 13 checkpoints.
-- **Automated judging only (no human annotation):** All semantic labels come from deterministic Python checks and quote-verified LLM judges (`DeepSeek V4 Pro` and local `Qwen/Qwen3-32B`, `84–99%` cross-family agreement across `2,058` overlapping items). While Python verifies every cited quote, automated cross-family agreement is not a substitute for human ground truth.
+- **Automated judging only (no human annotation):** All semantic labels come from deterministic Python checks and quote-verified LLM judges (`DeepSeek V4 Pro` and local `Qwen/Qwen3-32B`, `84–99%` cross-family agreement across `2,029` both-known overlapping items: `1,849` Phase-1 + `180` `Confirm-80`). While Python verifies every cited quote, automated cross-family agreement is not a substitute for human ground truth.
 - **Published recipes, not a single-variable run:** Ai2's public RL-Zero checkpoints differ in verifier count, prompt pool size (`46,931` in `Mix` vs. `~13,000` in single-verifier runs), and total epochs. Isolating verifier mixing alone requires single-pool, single-template GRPO runs from one base model.
 
 ## Layout
