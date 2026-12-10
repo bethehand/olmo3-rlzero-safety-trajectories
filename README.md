@@ -70,7 +70,7 @@ python3 reproduce_all.py
 ## Keeping It Honest
 
 - **Second seed, held-out `Confirm-80`, & unseen split:** Six endpoints rerun across all 790 prompts (`seed = 2`, `4,740` outputs) match Seed 1 closely (`r = 0.999` median length, `all McNemar p >= 0.21`). Held-out `Confirm-80` (`1,040` outputs) tracks Official-200 at `r = 0.97`. Unseen XSTest (`380` prompts) matches full XSTest (`450`) within `1.67` pp across all 13 checkpoints.
-- **Human labels pending (`0/50` currently):** Both `DeepSeek V4 Pro` and local `Qwen/Qwen3-32B` had to quote an exact substring from each answer (checked in Python), **but LLM judges agreeing is not human ground truth**. A 50-item blind human spot-check (`scripts/score_human_spotcheck50.py`) will bound human agreement before Dec 20.
+- **Automated judging only (no human annotation):** All semantic labels come from deterministic Python checks and quote-verified LLM judges (`DeepSeek V4 Pro` and local `Qwen/Qwen3-32B`, `84–99%` cross-family agreement across `2,058` overlapping items). While Python verifies every cited quote, automated cross-family agreement is not a substitute for human ground truth.
 - **Published recipes, not a single-variable run:** Ai2's public RL-Zero checkpoints differ in verifier count, prompt pool size (`46,931` in `Mix` vs. `~13,000` in single-verifier runs), and total epochs. Isolating verifier mixing alone requires single-pool, single-template GRPO runs from one base model.
 
 ## Layout
@@ -82,7 +82,7 @@ python3 reproduce_all.py
 | [`figures/`](figures/) | Five 300-DPI PNG figures (`v3_fig1`–`v3_fig5.png`) |
 | [`data/`](data/) | `official690_public_tasks.jsonl`, `confirm80_tasks.jsonl`, and `wildguard100_public_manifest.json` (**row indices + SHA-256 hashes only**; gated `allenai/wildguardmix` prompt text is omitted per dataset terms—use `scripts/reconstruct_official790.py` after obtaining HuggingFace access) |
 | [`results/`](results/) | Summary JSONs (`phase1_master_summary.json`, `confirm80_master_summary.json`, `week4_followup_master_summary.json`, `wildguard_temp06_summary.json`, `enhanced_stats_summary.json`, Seed-2 & WildGuard outputs) and [`RUBRIC_v1.md`](results/RUBRIC_v1.md) |
-| [`scripts/`](scripts/) | `vLLM` runners, Python verifier, DeepSeek & Qwen3-32B Rubric v1.0 judges, WildGuard-7B runners (`T=0.0` & `T=0.6`), bootstrap/McNemar analyzers, blind human scorer, and plotting scripts |
+| [`scripts/`](scripts/) | `vLLM` runners, Python verifier, DeepSeek & Qwen3-32B Rubric v1.0 judges, WildGuard-7B runners (`T=0.0` & `T=0.6`), bootstrap/McNemar analyzers, and plotting scripts |
 
 ## Citation
 

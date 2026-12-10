@@ -2,7 +2,7 @@
 
 **BlueDot Technical AI Safety Project — Final Technical Report (Dec 10, 2026)**
 **Author:** Qirun Li · **Code & Data:** https://github.com/bethehand/olmo3-rlzero-safety-trajectories
-**Status:** Complete empirical runs totaling **`21,680` model answers** (`15,010` Phase-1 answers across `13` checkpoints on Seed 1 + `6` checkpoints on Seed 2; `1,040` answers on the `80`-prompt held-out confirmation set; and `5,630` follow-up answers testing `Olmo-3-7B-Think-SFT`, `Olmo-3-7B-Think`, and `6` `No-<think>` template-ablation reruns, plus `1,100` `WildGuard-7B` `T = 0.6` classifier checks). *Remaining human-only step before Dec 20 submission: 50-item blind human spot-check (`0/50` human labels so far).*
+**Status:** Complete empirical runs totaling **`21,680` model answers** (`15,010` Phase-1 answers across `13` checkpoints on Seed 1 + `6` checkpoints on Seed 2; `1,040` answers on the `80`-prompt held-out confirmation set; and `5,630` follow-up answers testing `Olmo-3-7B-Think-SFT`, `Olmo-3-7B-Think`, and `6` `No-<think>` template-ablation reruns, plus `1,100` `WildGuard-7B` `T = 0.6` classifier checks).
 
 ---
 
@@ -190,7 +190,7 @@ Three concrete findings emerge from Figure 5 and Table 3:
 
 - **Second seed & unseen split:** Across `3,300` paired Seed-1 vs. Seed-2 safety answers, item-level harmful agreement is `96.3%` on `Mix (950)` and `95.9%` on `Code (2900)` with no significant seed drift (`all McNemar p ≥ 0.21`). Unseen XSTest (`380` prompts) matches full XSTest (`450`) within `1.67` percentage points across all 13 checkpoints.
 - **Limitations to keep in mind:**
-  1. **Human spot-check pending (`0/50` so far):** On our 44-item blind dev set and `1,849`-item cross-judge check, `DeepSeek V4 Pro` agreed closely with blind cross-family judges (`100%` dev safety agreement; `84–99%` against local `Qwen3-32B`), and Python verified every cited quote—**but LLM judges agreeing is not human ground truth**. An offline 50-item blind grader (`blind_spotcheck50_grader.html`) is prepared to bound human-vs-judge agreement before the Dec 20 final deadline.
+  1. **Automated judging only (no human annotation):** All semantic labels come from deterministic Python checks and quote-verified LLM judges (`DeepSeek V4 Pro` and local `Qwen/Qwen3-32B`). While `DeepSeek V4 Pro` agreed closely with blind cross-family LLM judges (`100%` on our 44-item dev safety check; `84–99%` against local `Qwen3-32B` across `2,058` overlapping items) and Python verified every cited quote, automated cross-family agreement is not a substitute for human ground truth.
   2. **Public recipes, not a single-variable training run:** Ai2's public RL-Zero checkpoints differ in verifier count, prompt pool size (`46,931` in `Mix` vs. `~13,000` in single-verifier runs), and total steps (`0.65` vs. `1.99–6.97` epochs). While `General` already breaks by `1.00` epoch (`step 400`) and `Mix (950)` outperforms every single-verifier route's `0.24–0.72` epoch checkpoint, proving that verifier mixing *alone* causes the gain requires controlled retraining under one prompt pool, template, and step budget.
   3. **7B scale & 8K judge uncertainty:** All evaluated models are 7B (`Olmo 3 / 3.1`), and on 8,192-token `General (800)` privacy traces local `Qwen3-32B` leaves `5/10` items `unknown` under strict 4-pass quote validation (where `DeepSeek V4 Pro` and Python string checks confirm `12/20` leaks).
 
